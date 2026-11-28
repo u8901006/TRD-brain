@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TRD Brain · 難治型憂鬱症文獻日報 · 2026年11月29日</title>
+<meta name="description" content="2026年11月29日 難治型憂鬱症 (TRD) 文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #0f0f1a; --surface: #1a1a2e; --surface-2: #16213e; --line: #2a2a4a; --text: #e8e8f0; --muted: #8888aa; --accent: #6c63ff; --accent-soft: rgba(108,99,255,0.15); --accent-glow: rgba(108,99,255,0.3); --success: #4ecdc4; --warning: #ffe66d; --danger: #ff6b6b; --card-bg: rgba(26,26,46,0.92); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); background-image: radial-gradient(ellipse at 20% 50%, rgba(108,99,255,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(78,205,196,0.06) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(255,107,107,0.04) 0%, transparent 50%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), var(--success)); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; box-shadow: 0 4px 24px var(--accent-glow); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); }
+  .badge-count { background: rgba(78,205,196,0.1); border: 1px solid rgba(78,205,196,0.3); color: var(--success); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05); animation: fadeUp 0.5s ease 0.1s both; backdrop-filter: blur(10px); }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); transition: background 0.2s, border-color 0.2s, transform 0.2s; backdrop-filter: blur(10px); }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); border-color: var(--accent); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { box-shadow: 0 12px 40px rgba(108,99,255,0.15); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: linear-gradient(135deg, var(--accent), var(--success)); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border: 1px solid rgba(108,99,255,0.2); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--success); text-decoration: none; opacity: 0.8; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: var(--success); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(78,205,196,0.1); border-radius: 4px; }
+  .utility-mid { color: var(--warning); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(255,230,109,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(136,136,170,0.1); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(15,15,26,0.6); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid rgba(108,99,255,0.15); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: all 0.2s; }
+  .keyword:hover { background: rgba(108,99,255,0.25); border-color: var(--accent); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 120px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--success)); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--success); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.3s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(0,0,0,0.2); backdrop-filter: blur(10px); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(108,99,255,0.15); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-info { flex: 1; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .clinic-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } .clinic-links { gap: 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>TRD Brain · 難治型憂鬱症文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年11月29日</span>
+        <span class="badge badge-count">📊 15 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日 TRD 文獻趨勢</h2>
+    <p class="summary-text">本日文獻集中在 TRD 的生物標記研發、新型介入治療（如 psilocybin、低劑量 Ketamine、加速 rTMS）以及醫療安全性（ECT、Ketamine 自殺風險）等方面。其中最突出的趨勢是以「腦影像與神經可塑性」為核心，致力於探索快速抗憂鬱機制與個體化治療預測，以及針對難治症例的心理治療輔助介入研究增多。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>低劑量 Ketamine 调节治疗难治性抑郁症患者脑熵：两项神经影像临床试验的结果</h3>
+          <p class="journal-source">Journal of affective disorders · Low-dose ketamine modulates brain entropy in treatment-resistant depression: Results from two neuroimaging clinical trials.</p>
+          <p>低劑量 Ketamine 在前額葉邊緣、小腦及腦幹上昇高大腦熵，顯示其快速抗憂鬱機制可能透過增大腦網絡彈性來實現，提供了神經影像學證據支持其作用機制。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">治療抵抗性抑郁症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">低劑量 Ketamine (0.2 或 0.5 mg/kg)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">正常生理水平/安慰劑</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">腦功能熵變化（特に前額葉邊緣、小腦、腦幹區域）</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經影像</span><span class="tag">腦熵</span><span class="tag">Ketamine</span><span class="tag">難治型憂鬱症</span><span class="tag">神經可塑性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42933579/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🍄</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>25mg Psilocybin 治療難治性抑郁症失眠評估為主要結束點無顯著差異，但次級結束點顯示週 8 較佳</h3>
+          <p class="journal-source">Journal of affective disorders · Effects of psilocybin with psychological support on anhedonia in treatment-resistant depression: A randomized controlled pilot trial.</p>
+          <p>Psilocybin 25mg 在週 1 主要結束點無顯著差異，但週 8 次級結束點顯示 anhedonia 與整體憂鬱症狀有顯著改善，顯示潛在治療效益需大型試驗確認。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">治療抵抗性抑郁症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Psilocybin (25 mg) + 心理支援</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Placebo + 心理支援</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Dimensional Anhedonia Rating Scale (DARS) 變化；次級結束點為 SHAPS、MADRS</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">Psychedelics</span><span class="tag">難治型憂鬱症</span><span class="tag">隨機對照試驗</span><span class="tag">anhedonia</span><span class="tag">神經調控</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42962721/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">⚡</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>加速 rTMS 治療 melancholic TRD 後右 putaminal 灰質體積變化追蹤心理動力回復</h3>
+          <p class="journal-source">Journal of affective disorders · Right putaminal gray matter change tracks psychomotor recovery after accelerated iTBS in melancholic treatment-resistant depression.</p>
+          <p>加速間歇性 theta 波刺激 (aiTBS) 治療後，右 putamen 灰質體積增量與心理動力回復相關，提示 striatal 結構變化可能是早期心理動力改善的神經影像生物標記。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">melancholic 型治療抵抗性抑郁症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">加速間歇性 theta 波刺激 (aiTBS)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安 sham 刺激</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">右 putamen 灰質體積變化與心理動力症狀改善的相關性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">rTMS</span><span class="tag">腦刺激</span><span class="tag">難治型憂鬱症</span><span class="tag">putamen</span><span class="tag">神經影像</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42901398/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">⚡</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>ECT 治療成人 MDD 失眠的系統性回顧與 meta-analysis</h3>
+          <p class="journal-source">Journal of affective disorders · Effect of electroconvulsive therapy on anhedonia in adults with major depressive disorder: A systematic review and meta-analysis.</p>
+          <p>ECT 顯著改善 MDD 失眠嚴重度 (SMC = 1.02)，雖研究數量有限，但證實了 ECT 在處理核心症狀方面的效用。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">成人 Major Depressive Disorder 患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Electroconvulsive therapy (ECT)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">控制組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">失眠嚴重度標準化 mean change ratio (SMC)</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">ECT</span><span class="tag">電痙攣治療</span><span class="tag">難治型憂鬱症</span><span class="tag">meta-analysis</span><span class="tag">anhedonia</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42966408/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🔬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>整合蛋白質譜和擴散張力成像以區分雙相情感障礙與 Major Depressive Disorder</h3>
+          <p class="journal-source">Journal of affective disorders · Differentiating between bipolar disorder and major depressive disorder through integrated proteome and diffusion tensor imaging analysis along the perivascular space.</p>
+          <p>結合炎症相關蛋白與 DTI-ALPS 指數，聯合模型 AUC 達 0.81，提供了一種多模態的微創方法以區分雙相症與單相憂鬱，具有差別診斷價值。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">雙相情感障礙與 Major Depressive Disorder 患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">整合外周蛋白質譜與 DTI-ALPS 成像</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">單一模型 (ALPS 或 Proteomics)</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">分類效能 (AUC)：聯 combined model 0.8101</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">生物標記</span><span class="tag">差別診斷</span><span class="tag">雙相憂鬱</span><span class="tag">DTI-ALPS</span><span class="tag">Proteomics</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43103543/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-low">低實用性</span>
+          </div>
+          <h3>adjuvant mitochondrial modulators for bipolar depression: A comprehensive systematic review and network meta-analysis</h3>
+          <p class="journal-source">Journal of affective disorders · Efficacy of adjunctive mitochondrial modulators for bipolar depression: A comprehensive systematic review and network meta-analysis.</p>
+          <p>CoQ10 与安慰劑比較顯示大效果 (SMD = -1.14)，NAC 顯示中效果 (SMD = -0.37)；其他調劑無顯著差畝，證據確定性從中等至極低不等。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">雙相憂鬱患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">adjunctive mitochondrial modulators (CoQ10, NAC等)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Placebo</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">抑鬱症嚴重度標準化平均差異 (SMD)</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">雙相憂鬱</span><span class="tag">Mitochondrial modulators</span><span class="tag">CoQ10</span><span class="tag">NAC</span><span class="tag">系統性回顧</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42863801/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">📉</span>
+            <span class="utility-low">低實用性</span>
+          </div>
+          <h3>Intravenous Ketamine 輔助增效策略系統性回顧與 meta-analysis</h3>
+          <p class="journal-source">Journal of affective disorders · Augmentation strategies for intravenous ketamine in treatment-resistant depression: A systematic review and meta-analysis.</p>
+          <p>Ketamine 增效策略 (Glutathione, Riluzole 等) 均無顯著額外獲益，心理治療輔助 (CBT, ASAT) 僅有前瞻性訊號，整體證據層級低，不支援常規增效。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">治療抵抗性抑郁症 (TRD) 成人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Intravenous Ketamine + augmentation strategies</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Ketamine + placebo/sham or active control</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">主要結束點抑鬱症症狀變化 (SMD = -0.12，無顯著差畝)</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">Ketamine</span><span class="tag">增效</span><span class="tag">治療抵抗性抑郁症</span><span class="tag">meta-analysis</span><span class="tag">adjunctive therapy</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42863798/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💭</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Brooding rumination associated with alerting network in recurrent MDD</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>Brooding rumination 與 Alerting network 有顯著相關，而非 Executive control，提示高 brooding 患者更依賴外部 attentional support，具有認知機制研究價值。</p>
+          <div class="card-footer">
+            <span class="tag">認知機制</span><span class="tag">Rumination</span><span class="tag">Attention network</span><span class="tag">Recurrent MDD</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43103544/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>EEG-VTSFN 區分雙相與單極情緒障礙</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>提出 VAE-based Time-Space Fusion Network (VTSFN) 以整合 EEG 蹤訊，測試集準確率 79.3%，AUC 82.7%，提供一種客觀 EEG 生物標記方法來區分雙相與單極症，雖需驗證但潛力巨大。</p>
+          <div class="card-footer">
+            <span class="tag">EEG</span><span class="tag">深度學習</span><span class="tag">診斷區別</span><span class="tag">雙相憂鬱</span><span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42906709/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📉</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>低劑量 Ketamine 增效策略系統性回顧</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>本文歸入 all_papers 是為了避免重複，實質觀點與 rank 7 相同，此處略過詳述。</p>
+          <div class="card-footer">
+            <span class="tag">Ketamine</span><span class="tag">增效</span><span class="tag">TRD</span><span class="tag">meta-analysis</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42863798/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Hippocampal subfield functional connectivity alterations in MDD</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>MDD 與 hippocampal subregion-default mode network 連結降低 (g = -0.74)；分割方法間的差異導致研究間變異大，提示需統一方法以提高可重複性。</p>
+          <div class="card-footer">
+            <span class="tag">功能連結</span><span class="tag">海馬亞區</span><span class="tag">Meta-analysis</span><span class="tag">神經影像</span><span class="tag">MDD</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42933577/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Neurovascular coupling alterations in MDD</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>MDD 群體中 PFC 神經血管耦合一致性降低，且隨病情嚴重度惡化而顯著下降，提示 NVC 可能作為疾病嚴重度與復康軌跡的生物標記。</p>
+          <div class="card-footer">
+            <span class="tag">神經血管耦合</span><span class="tag">EEG-fNIRS</span><span class="tag">疾病嚴重度</span><span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42874811/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Lithium augmentation during maintenance ECT</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>維持期 ECT 結合鉻銨 (Lithium) 不影響認知功能軌跡，支援其在維持期的安全性與有效性，有助於 relapse prevention 的決策。</p>
+          <div class="card-footer">
+            <span class="tag">ECT</span><span class="tag">Lithium</span><span class="tag">維持治療</span><span class="tag">認知功能</span><span class="tag">預防復發</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42843471/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚠️</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Suicidality during intranasal esketamine treatment</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>實務 cohorts 中平均自殺念頭降低，但個別患者可能出現暫時性或持續性惡化，提醒治療過程中需持續監測自殺風險。</p>
+          <div class="card-footer">
+            <span class="tag">Esketamine</span><span class="tag">自殺風險</span><span class="tag">治療安全性</span><span class="tag">TRD</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42906707/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>National trends in suicidal ideation among older adults</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>2021-2024 間美國 50 歲以上成年人自殺念頭、計畫與嘗試均顯著增加，傳統風險因子之外的群體也出現增長，提示預防框架需擴大。</p>
+          <div class="card-footer">
+            <span class="tag">老年人</span><span class="tag">自殺趨勢</span><span class="tag">流行病學</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42906704/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">難治型憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">12</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">Ketamine</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:66%"></div></div>
+              <span class="topic-count">8</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經影像</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:58%"></div></div>
+              <span class="topic-count">7</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">ECT</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:41%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生物標記</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:41%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">Psychedelics</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">雙相憂鬱</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">認知功能</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">自殺風險</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">腦熵</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">難治型憂鬱症</span><span class="keyword">Ketamine</span><span class="keyword">Psilocybin</span><span class="keyword">rTMS</span><span class="keyword">ECT</span><span class="keyword">神經影像</span><span class="keyword">生物標記</span><span class="keyword">自殺風險</span><span class="keyword">雙相憂鬱</span><span class="keyword">認知功能</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <div class="clinic-info">
+          <div class="clinic-name">李政洋身心診所首頁</div>
+          <div class="clinic-desc">專業身心科診療服務</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <div class="clinic-info">
+          <div class="clinic-name">訂閱電子報</div>
+          <div class="clinic-desc">定期接收最新身心健康資訊</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed · 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/TRD-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
