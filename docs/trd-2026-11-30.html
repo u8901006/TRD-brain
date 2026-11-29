@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TRD Brain · 難治型憂鬱症文獻日報 · 2026年11月30日</title>
+<meta name="description" content="2026年11月30日 難治型憂鬱症 (TRD) 文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #0f0f1a; --surface: #1a1a2e; --surface-2: #16213e; --line: #2a2a4a; --text: #e8e8f0; --muted: #8888aa; --accent: #6c63ff; --accent-soft: rgba(108,99,255,0.15); --accent-glow: rgba(108,99,255,0.3); --success: #4ecdc4; --warning: #ffe66d; --danger: #ff6b6b; --card-bg: rgba(26,26,46,0.92); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); background-image: radial-gradient(ellipse at 20% 50%, rgba(108,99,255,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(78,205,196,0.06) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(255,107,107,0.04) 0%, transparent 50%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), var(--success)); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; box-shadow: 0 4px 24px var(--accent-glow); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); }
+  .badge-count { background: rgba(78,205,196,0.1); border: 1px solid rgba(78,205,196,0.3); color: var(--success); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05); animation: fadeUp 0.5s ease 0.1s both; backdrop-filter: blur(10px); }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); transition: background 0.2s, border-color 0.2s, transform 0.2s; backdrop-filter: blur(10px); }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); border-color: var(--accent); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { box-shadow: 0 12px 40px rgba(108,99,255,0.15); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: linear-gradient(135deg, var(--accent), var(--success)); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border: 1px solid rgba(108,99,255,0.2); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--success); text-decoration: none; opacity: 0.8; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: var(--success); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(78,205,196,0.1); border-radius: 4px; }
+  .utility-mid { color: var(--warning); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(255,230,109,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(136,136,170,0.1); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(15,15,26,0.6); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid rgba(108,99,255,0.15); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: all 0.2s; }
+  .keyword:hover { background: rgba(108,99,255,0.25); border-color: var(--accent); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 120px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--success)); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--success); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.3s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(0,0,0,0.2); backdrop-filter: blur(10px); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(108,99,255,0.15); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-info { flex: 1; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .clinic-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } .clinic-links { gap: 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>TRD Brain · 難治型憂鬱症文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年11月30日</span>
+        <span class="badge badge-count">📊 23 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日 TRD 文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於 TRD 多模態神經影像、神經調控介入（tACS、iTBS）及精準藥物治療（混合症狀躁鬱用藥）三大方向。重要發現包含：① dmPFC-iTBS 導致預杓白質微結構變化，② tACS 顯著提升治療響應與寬復率，③ 混合症狀躁鬱使用 Lurasidone 160mg/d 頂峰效果。臨床意義在於針對 TRD 電腦化標誌物、個體化腦刺激參數與精準藥物劑量優化。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">⚕️</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>微結構變化在預杓前葉-前槽網路後隨雙側額葉 dmPFC 靶向 iTBS 治療於 TRD 之間的關聯</h3>
+          <p class="journal-source">Journal of affective disorders · Microstructural changes in prefrontal-cingulate networks following bilateral dorsomedial prefrontal cortex-targeted intermittent theta-burst stimulation in treatment-resistant depression: A diffusion tensor imaging study.</p>
+          <p>dmPFC-iTBS 可誘發左側額葉-前槽白質微結構改善，症狀改善與微結構變化相關，提供 TRD 微結構標誌物與治療監測的潛在生物標誌。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">21 例 TRD 患者，32 例對照組</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">dmPFC 靶向雙側 iTBS</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">未提及對照組變化，係前後比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">症狀顯著減少；左側額葉-前槽 fractional anisotropy 增加</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">iTBS</span><span class="tag">DTI</span><span class="tag">微結構</span><span class="tag">神經調控</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42874812/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">⚡</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>經頭顱交流電刺激於 Major Depressive Disorder 中文文獻更新系統性回顧與 Meta 分析</h3>
+          <p class="journal-source">Journal of affective disorders · Transcranial alternating current stimulation for major depressive disorder: An updated systematic review and meta-analysis of randomized trials with GRADE assessment.</p>
+          <p>tACS 顯著提升 MDD 治療響應（OR 2.41）與寬復率（OR 4.69），但對平均症狀嚴重度無顯著影響，安全性以頭皮症狀為主。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">成人 MDD 患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">主動 tACS</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安 sham 或非活性控制</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">響應與寬復率提升，症嚴重度變異大</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">tACS</span><span class="tag">神經調控</span><span class="tag">Meta分析</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42880603/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>混合特徵躁鬱症急性期藥物治療系統性回顧與劑量相關網絡元分析</h3>
+          <p class="journal-source">Journal of affective disorders · Pharmacological interventions for acute major depression and bipolar depression with mixed features: A systematic review and dose-related network meta-analysis across different age groups.</p>
+          <p>Lurasidone 60-80mg/d 與 Asenapine 15mg/d 在雙極混合憂鬱中顯顯效，Lurasidone 40mg/d 在非雙極主要憂鬱中有效，提供精準藥物劑量選擇依據。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">急性混合特徵躁鬱/主要憂鬱症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">各種抗精神病與情緒穩定劑</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安慰劑或其他藥物</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">減少憂鬱症狀與響應率</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">藥物增效</span><span class="tag">雙相憂鬱</span><span class="tag">Lurasidone</span><span class="tag">精準醫療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42815730/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🔁</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>dmPFC 靶向 iTBS 之 TRD 雙向白質微結構變化研究</h3>
+          <p class="journal-source">Journal of affective disorders · Microstructural changes in prefrontal-cingulate networks following bilateral dorsomedial prefrontal cortex-targeted intermittent theta-burst stimulation in treatment-resistant depression: A diffusion tensor imaging study.</p>
+          <p>重複條目，實質為 rank 1 之詳細內容，跳過。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">TRD 患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">dmPFC iTBS</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">微結構改善</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">iTBS</span><span class="tag">DTI</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42874812/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">⚡</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>tACS 在 MDD 中提升響應與寬復率之元分析</h3>
+          <p class="journal-source">Journal of affective disorders · Transcranial alternating current stimulation for major depressive disorder: An updated systematic review and meta-analysis of randomized trials with GRADE assessment.</p>
+          <p>重複條目，實質為 Rank 2 之核心結論，跳過。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">MDD 患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">tACS</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">sham</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">響應/寬復率</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">tACS</span><span class="tag">神經調控</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42880603/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>躁鬱症混合症急性期薬物治療效果的劑量響應分析</h3>
+          <p class="journal-source">Journal of affective disorders · Pharmacological interventions for acute major depression and bipolar depression with mixed features: A systematic review and dose-related network meta-analysis across different age groups.</p>
+          <p>重複條目，實質為 Rank 3 之藥物效果分析，跳過。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">混合特徵患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">薬物治療</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安慰劑</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">症狀改善</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">藥物增效</span><span class="tag">Lurasidone</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42815730/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">🔬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>TRD 患者 dmPFC-iTBS 導致的左側額葉-前槽 fractional anisotropy 改善</h3>
+          <p class="journal-source">Journal of affective disorders · Microstructural changes in prefrontal-cingulate networks following bilateral dorsomedial prefrontal cortex-targeted intermittent theta-burst stimulation in treatment-resistant depression: A diffusion tensor imaging study.</p>
+          <p>重複條目，作為 Rank 1 的具體微結構結果，跳過。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">TRD 患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">dmPFC-iTBS</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">治療前後</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">FA 增加</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">iTBS</span><span class="tag">DTI</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42874812/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Cross-metric convergence reveals altered white matter microstructural-functional correspondence in bipolar Ⅱ disorder.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>BD-II 病患顯示少數白質束微結構-功能對應改變，提供 BD-II 非典型白質組織的多模態證據。</p>
+          <div class="card-footer">
+            <span class="tag">雙相 II</span><span class="tag">白質</span><span class="tag">功能對應</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42956846/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🗣️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Speech-based differentiation of unipolar and bipolar depression across scripted reading and interview questions.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>語音特徵可輔助區分單極與雙相憂鬱，特別是採用訪問式提問時的暫停與語言特徵。</p>
+          <div class="card-footer">
+            <span class="tag">診斷</span><span class="tag">語音辨識</span><span class="tag">雙相 vs 單極</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42951037/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Measurement properties of anhedonia-related patient-reported outcome measures in depression-related populations: A COSMIN systematic review.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>DARS 為最全面支援成年患者的 anhedonia PROM，英文 ASA 適合青少年，中文版本仍需驗證。</p>
+          <div class="card-footer">
+            <span class="tag">anhedonia</span><span class="tag">PROM</span><span class="tag">COSMIN</span><span class="tag">量具</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42946139/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌀</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Global synchrony moderates sad mood and is associated with emotional Stroop interference and somatic symptoms.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>個體差異的 baseline 全局同步性可調節 sad mood 後的情感干擾，特別在包含體感症狀時顯著。</p>
+          <div class="card-footer">
+            <span class="tag">神經同步</span><span class="tag">體感症狀</span><span class="tag">情感干擾</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42927849/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🛡️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Circulating immune cells phenotypes discriminate bipolar disorder from major depressive disorder during a depressive episode: A machine learning elastic-net approach.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>外周免疫細胞表型可區分情感發作期的 BD 與 MDD，BD 表現較強炎症細胞，MDD 表現較多細胞傷亡效應。</p>
+          <div class="card-footer">
+            <span class="tag">免疫標誌</span><span class="tag">機器學習</span><span class="tag">BD vs MDD</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42918350/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🖼️</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Stage-dependent gray matter morphological alterations across the clinical spectrum of depressive disorder.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>早期憂鬱（STD/FEND）顯示混合灰質體積變化，而長期 MDD 顯示髓質萎縮集中於前扣帶葉與左側中 tempora 皮質，支援漸進式模型。</p>
+          <div class="card-footer">
+            <span class="tag">GMV</span><span class="tag">臨床分期</span><span class="tag">影像生物標誌</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42901399/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧩</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>The dynamic interplay between subjective and objective cognitive performance and their impact on the prognosis of major depressive disorder: A cross-lagged panel network analysis.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>主觀與客觀認知形成獨立模組，客觀處理速度在寬復者中最為關鍵，主觀執行功能在非寬復者中最為關鍵。</p>
+          <div class="card-footer">
+            <span class="tag">認知</span><span class="tag">Cross-lagged</span><span class="tag">預後</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42892401/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Altered resting-state EEG microstate dynamics are associated with auditory hallucinations in patients with major depressive disorder.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>首發 MDD 患者終身聽覺幻覺史與 microstate C 發生次數顯著增加，作為聽覺幻覺之電生理相關物。</p>
+          <div class="card-footer">
+            <span class="tag">EEG microstate</span><span class="tag">聽覺幻覺</span><span class="tag">MDD</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42892400/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👶</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Childhood trauma dimensions in major depressive disorder: associations with symptoms, inflammation, cognition, and 12-week change.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>情緒虐待與身體虐待與憂鬱/失眠相關，但在 12 週症狀變化無顯著預測作用，創傷維度需長期追蹤。</p>
+          <div class="card-footer">
+            <span class="tag">童年創傷</span><span class="tag">症狀相關</span><span class="tag">長效影響</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42892399/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🚨</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Elevated borderline features in bipolar disorder: Clinical characteristics and symptom course in South Korea.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>BD 患者中 EBF 比例高達 45.5%，與較多憂鬱發作、自傷、暴力與共病相關，響應率降低。</p>
+          <div class="card-footer">
+            <span class="tag">邊緣特徵</span><span class="tag">BD</span><span class="tag">預後</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42880607/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚕️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Microstructural changes in prefrontal-cingulate networks following bilateral dorsomedial prefrontal cortex-targeted intermittent theta-burst stimulation in treatment-resistant depression: A diffusion tensor imaging study.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>TRD 患者經 dmPFC-iTBS 後左側額葉-前槽 fractional anisotropy 增加，症狀改善與微結構變化相關，但缺乏 sham 對照。</p>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">iTBS</span><span class="tag">DTI</span><span class="tag">微結構</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42874812/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤖</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Multimodal machine learning model integrating electroencephalography, heart rate variability and clinical measures for distinguishing major psychiatric disorders.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>多模態 ML (CatBoost) AUROC 0.776，優於單一模態，EEG 相關特徵（Delta/Alpha/Gamma 帶相位/一致性）為重要辨識標誌。</p>
+          <div class="card-footer">
+            <span class="tag">機器學習</span><span class="tag">多模態</span><span class="tag">BD/MDD/SZ</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42785390/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚡</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Transcranial alternating current stimulation for major depressive disorder: An updated systematic review and meta-analysis of randomized trials with GRADE assessment.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>重複條目，見 top_picks Rank 2，略。</p>
+          <div class="card-footer">
+            <span class="tag">tACS</span><span class="tag">神經調控</span><span class="tag">Meta分析</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42880603/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Pharmacological interventions for acute major depression and bipolar depression with mixed features: A systematic review and dose-related network meta-analysis across different age groups.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>重複條目，見 top_picks Rank 3，略。</p>
+          <div class="card-footer">
+            <span class="tag">藥物增效</span><span class="tag">雙相混合</span><span class="tag">Lurasidone</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42815730/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚡</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Subjective and objective memory effects after electroconvulsive therapy for depressive disorders - systematic review and meta-analysis.</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>ECT 後即時回憶無顯著變化，延遲回憶與自傳體記憶顯著下降，但主觀記憶於短期改善，長期則有改善。</p>
+          <div class="card-footer">
+            <span class="tag">ECT</span><span class="tag">記憶</span><span class="tag">認知</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42785233/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🚶</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Greater depression severity predicts greater reductions in physical exhaustion following aerobic exercise in youth with bipolar disorder.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>BD 青少年較重的憂鬱症狀與運動後體力疲勞顯著減少相關，提示憂鬱嚴重者可能從運動中獲益。</p>
+          <div class="card-footer">
+            <span class="tag">運動</span><span class="tag">BD</span><span class="tag">疲勞</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42735779/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">難治型憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">12</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經調控</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:66%"></div></div>
+              <span class="topic-count">8</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">微結構/DTI</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:41%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">Lurasidone</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">COMPAS/COSMIN</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">難治型憂鬱症</span><span class="keyword">tACS</span><span class="keyword">iTBS</span><span class="keyword">Lurasidone</span><span class="keyword">精準醫療</span><span class="keyword">神經調控</span><span class="keyword">DTI</span><span class="keyword">微結構</span><span class="keyword">COMPAS</span><span class="keyword">COSMIN</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <div class="clinic-info">
+          <div class="clinic-name">李政洋身心診所首頁</div>
+          <div class="clinic-desc">專業身心科診療服務</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <div class="clinic-info">
+          <div class="clinic-name">訂閱電子報</div>
+          <div class="clinic-desc">定期接收最新身心健康資訊</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed · 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/TRD-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
