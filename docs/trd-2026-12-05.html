@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TRD Brain · 難治型憂鬱症文獻日報 · 2026年12月5日</title>
+<meta name="description" content="2026年12月5日 難治型憂鬱症 (TRD) 文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #0f0f1a; --surface: #1a1a2e; --surface-2: #16213e; --line: #2a2a4a; --text: #e8e8f0; --muted: #8888aa; --accent: #6c63ff; --accent-soft: rgba(108,99,255,0.15); --accent-glow: rgba(108,99,255,0.3); --success: #4ecdc4; --warning: #ffe66d; --danger: #ff6b6b; --card-bg: rgba(26,26,46,0.92); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); background-image: radial-gradient(ellipse at 20% 50%, rgba(108,99,255,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(78,205,196,0.06) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(255,107,107,0.04) 0%, transparent 50%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), var(--success)); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; box-shadow: 0 4px 24px var(--accent-glow); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); }
+  .badge-count { background: rgba(78,205,196,0.1); border: 1px solid rgba(78,205,196,0.3); color: var(--success); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05); animation: fadeUp 0.5s ease 0.1s both; backdrop-filter: blur(10px); }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); transition: background 0.2s, border-color 0.2s, transform 0.2s; backdrop-filter: blur(10px); }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); border-color: var(--accent); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { box-shadow: 0 12px 40px rgba(108,99,255,0.15); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: linear-gradient(135deg, var(--accent), var(--success)); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border: 1px solid rgba(108,99,255,0.2); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--success); text-decoration: none; opacity: 0.8; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: var(--success); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(78,205,196,0.1); border-radius: 4px; }
+  .utility-mid { color: var(--warning); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(255,230,109,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(136,136,170,0.1); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(15,15,26,0.6); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid rgba(108,99,255,0.15); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: all 0.2s; }
+  .keyword:hover { background: rgba(108,99,255,0.25); border-color: var(--accent); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 120px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--success)); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--success); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.3s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(0,0,0,0.2); backdrop-filter: blur(10px); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(108,99,255,0.15); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-info { flex: 1; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .clinic-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } .clinic-links { gap: 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>TRD Brain · 難治型憂鬱症文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月5日</span>
+        <span class="badge badge-count">📊 24 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日 TRD 文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於 TRD 的神經生物學基礎、新型神經調控方法（如 taVNS、iTBS）以及代謝/免疫因子在預後中的角色。關鍵發現包括：1) 神經影像標誌物有助區分雙相及單相憂鬱；2) taVNS 在降低焦慮和調節獎勵處理方面顯示潛力；3) iTBS 與 tDCS 組合未顯示優於單一治療；4) 代謝因子（BMI、MSIS）預測 ECT 復發風險；5) 解析機器學習模型在預測復發與症狀嚴重度方面的效用。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Theta phase-targeted prefrontal stimulation modulates amygdala gamma oscillations and alleviates depressive-like behavior in CUMS rats.</h3>
+          <p class="journal-source">Journal of psychiatric research · Theta phase-targeted prefrontal stimulation modulates amygdala gamma oscillations and alleviates depressive-like behavior in CUMS rats.</p>
+          <p>探討 mPFC theta-phase 刺激對 CUMS 老鼠 BLA 高伽馬振盪與憂鬱行為的調節機制，顯示出作為電療電路基礎治療的潛力。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">患有慢性不可壓力 (CUMS) 模型憂鬱症的大鼠</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">mPFC theta-phase-targeted 電腦神經刺激</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">非 phase-targeted (control) stimulation</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">抑制 BLA 高伽馬振盪 (70-120 Hz) 並逆轉憂鬱行為</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經調控</span><span class="tag">DBS</span><span class="tag">VNS</span><span class="tag">腦刺激</span><span class="tag">電痙攣治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42748867/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">⚡</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Targeting distinct facets of anhedonia via transcutaneous auricular vagus nerve stimulation: Effects on heart rate variability and reward-based behavior.</h3>
+          <p class="journal-source">Journal of psychiatric research · Targeting distinct facets of anhedonia via transcutaneous auricular vagus nerve stimulation: Effects on heart rate variability and reward-based behavior.</p>
+          <p>探討 taVNS 對較高與較低抑鬱症狀個體心率變異度與獎勵行為的影響，顯示其在降低焦慮和增強努力取得獎勵意願方面的潛力。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">具有較高與較低抑鬱症狀的成年人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Transcutaneous auricular vagus nerve stimulation (taVNS)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Sham stimulation</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">調節心率變異度、增強低獎勵概率下的努力取得意願</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經調控</span><span class="tag">VNS</span><span class="tag">anhedonia</span><span class="tag">獎勵處理</span><span class="tag">焦慮合併症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42721517/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Disentangling semaglutide's effects on motivation in major depressive disorder: A mediation analysis.</h3>
+          <p class="journal-source">Journal of affective disorders · Disentangling semaglutide's effects on motivation in major depressive disorder: A mediation analysis.</p>
+          <p>研究膠囊型膠囊降肽-1 受體 agonists (semaglutide) 在 MDD 中改善 effort-based decision-making 的機制，發現其效果非透過代謝變化介導，可能呈現 weight-independent 的中樞作用。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">具有 overweight/obesity 的 72 位成年 MDD 患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">adjunctive oral semaglutide</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">placebo</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">降低 effort discounting (k parameter)，但非透過代謝或症狀變化介導</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經調控</span><span class="tag">代謝</span><span class="tag">anhedonia</span><span class="tag">GLP-1</span><span class="tag">藥物增效</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43000069/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">👴</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Immune-metabolic depression and electroconvulsive therapy effectiveness in older age.</h3>
+          <p class="journal-source">Journal of affective disorders · Immune-metabolic depression and electroconvulsive therapy effectiveness in older age.</p>
+          <p>分析免疫-代謝憂鬱在老年 ECT 治療中的影響，發現較高 BMI 和代謝綜合症指數與 ECT 的缺乏反應及緩解率降低顯著相關。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">≥55 歲主要憂鬱症老年患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Electroconvulsive therapy (ECT)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無特定對照（觀察性分析）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">較高 BMI 降低緩解機率；較高 MSIS 顯著預測缺乏反應與緩解</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">ECT 電痙攣治療</span><span class="tag">代謝</span><span class="tag">炎症</span><span class="tag">老年精神病學</span><span class="tag">預後</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43132352/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Multimodal Machine Learning-Based Prediction of Relapse in Major Depressive Disorder.</h3>
+          <p class="journal-source">JAMA psychiatry · Multimodal Machine Learning-Based Prediction of Relapse in Major Depressive Disorder.</p>
+          <p>利用多模態數據 (臨床、影像、基因、腸道微生物等) 預測 MDD 復發風險，發現臨床風險因素單獨即具預測效用，模型表現介於 47% 至 64% 之間。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">具有 current 或 lifetime MDD 診斷的 564 位患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">機器學習預測模型</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統臨床評估</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">預測 2 年內復發 (BACC 範圍 47.21% - 64.43%)</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">精準精神醫學</span><span class="tag">生物標記</span><span class="tag">復發預防</span><span class="tag">機器學習</span><span class="tag">神經影像</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42905697/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">📈</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>An explainable machine learning framework integrating heart rate variability and insomnia for severe BDI-II-defined depressive symptom burden in psychiatric outpatients.</h3>
+          <p class="journal-source">Journal of affective disorders · An explainable machine learning framework integrating heart rate variability and insomnia for severe BDI-II-defined depressive symptom burden in psychiatric outpatients.</p>
+          <p>開發整合短程 ECG-derived HRV 與失眠評估的機器學習框架，用於分類嚴重抑鬱症狀 (BDI-II ≥29)，失眠分數顯著提升模型效能。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">2663 位 psychiatric outpatient</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">機器學習框架 (HRV + Insomnia score)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統評估</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">AUROC 從 0.701 提升至 0.837，識別嚴重抑鬱症嚴重度的潛在篩檢工具</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經調控</span><span class="tag">生物標記</span><span class="tag">失眠</span><span class="tag">機器學習</span><span class="tag">門診篩檢</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42933576/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">📝</span>
+            <span class="utility-low">低實用性</span>
+          </div>
+          <h3>Beyond sham type: Comparator compatibility in meta-analyses of rTMS for major depression.</h3>
+          <p class="journal-source">Journal of affective disorders · Beyond sham type: Comparator compatibility in meta-analyses of rTMS for major depression.</p>
+          <p>提出 CCC (Comparator-Compatibility Check) 框架，批判性審視 rTMS 研究中 sham 程式的兼容性問題，強調 comparator 的設計對結果解讀的重要性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">主要憂鬱症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">repetitive transcranial magnetic stimulation (rTMS)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同 type of sham</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">評估 sham 程式間的可比性與處理方法論變異性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">rTMS/腦刺激</span><span class="tag">證據綜述</span><span class="tag">方法論</span><span class="tag">sham stimulation</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42971364/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Abnormal nonlinear functional connectivity gradients and their transcriptomic decoding in major depressive disorder.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>分析 MDD 患者腦部非線性功能連接 gradients，發現其與 serotonin、GABA、noradrenaline 等神經遞質系統空間對應，並與內皮細胞相關基因豐富。</p>
+          <div class="card-footer">
+            <span class="tag">神經影像</span><span class="tag">腦連接</span><span class="tag">轉錄本</span><span class="tag">神經生物學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43132353/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👴</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Immune-metabolic depression and electroconvulsive therapy effectiveness in older age.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>次級分析發現 BMI 較高與 ECT 緩解率降低顯著相關，MSIS 顯著預測缺乏反應與緩解，呼籲在 ECT 治療中關注代謝畫像。</p>
+          <div class="card-footer">
+            <span class="tag">ECT 電痙攣治療</span><span class="tag">代謝</span><span class="tag">炎症</span><span class="tag">老年精神病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43132352/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👶</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Divergent fluid-parenchymal profiles in adolescent mood disorders: Integrating choroid plexus volume, fluid dynamics, and tissue-specific white matter microstructure.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>比較青少年 MDD 與 BD 的腦脊髓液與白質微結構畫像，發現 MDD 表現 choroid plexus 肥大與 perivascular fluid 紊亂，而 BD 顯示 tissue-compartment alterations，提供鑑別診斷的生物標誌潛力。</p>
+          <div class="card-footer">
+            <span class="tag">神經影像</span><span class="tag">青少年</span><span class="tag">雙相憂鬱</span><span class="tag">流體-實質軸</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43132350/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🥽</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>E-Emotio. Effects of immersive virtual reality training on emotion regulation, executive functioning and internalizing symptoms in adolescents: A pilot randomized controlled trial.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>IVR 訓練在情緒抑制方面顯示 nominally significant signal，但多數結論點無顯著區別。顯示 gamified IVR 具有潛力但需更大樣本驗證。</p>
+          <div class="card-footer">
+            <span class="tag">心理治療</span><span class="tag">VR</span><span class="tag">青少年</span><span class="tag">情緒調節</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43000075/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🚒</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Heterogeneous perceived stress profiles and static-dynamic symptom networks of PTSD, anxiety, depression, and insomnia in firefighters: An integrated latent profile and network analysis.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>識別出三種 perceived stress profile（任務相思、持續壓力感、不平衡壓力感），不平衡組心理病理負擔最高。探討了 stress profile 與 symptom network 的關聯。</p>
+          <div class="card-footer">
+            <span class="tag">焦慮</span><span class="tag">創傷後應激</span><span class="tag">網路分析</span><span class="tag">職場壓力</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43000074/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👶</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Predictors of depressive symptom emergence and recurrence in youth at risk of mood disorders: Findings from the T-RAD study.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>在高風險青少年中，較低的心理品質、焦慮、童年情感虐待、家庭連結不良預測抑鬱症狀出現。家庭連結與心理健康為關鍵預防目標。</p>
+          <div class="card-footer">
+            <span class="tag">預防</span><span class="tag">青少年</span><span class="tag">風險因子</span><span class="tag">家庭連結</span><span class="tag">心理健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43000073/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Disentangling semaglutide's effects on motivation in major depressive disorder: A mediation analysis.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>同上 rank 3，為了避免重複，此處略過詳述。</p>
+          <div class="card-footer">
+            <span class="tag">GLP-1</span><span class="tag">代謝</span><span class="tag">anhedonia</span><span class="tag">藥物增效</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43000069/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">😴</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Sleep complaints in alexithymia reflect non-specific negative affectivity.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>證實 alexithymia 的睡眠投訴主要反映非特異性負面情感，而非生理睡眠結構改變。控制 PHQ-9 或 trait neuroticism 後關聯消失。</p>
+          <div class="card-footer">
+            <span class="tag">睡眠</span><span class="tag">負面情感</span><span class="tag">alexithymia</span><span class="tag">主觀 vs 客觀</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42994760/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👶</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Traumatic childhood events and higher risk of major depressive disorder: The non-moderating role of sex.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>童年創傷 (特別是情感忽視與虐待) 與當前及終身 MDD 風險顯著正相關。性別主要透過創傷暴露差異解釋憂鬱流行率差異，而非 moderation。</p>
+          <div class="card-footer">
+            <span class="tag">童年創傷</span><span class="tag">風險因子</span><span class="tag">流行病學</span><span class="tag">性別差異</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42982349/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Statin use and depression in older adults: a target trial emulation with implication for prevention and long-term management.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>大型隊列研究發現 statin 使用與無 baseline depression 者患憂鬱症風險降低 (RR 0.80)，但對已有 depression 者無顯著管理效果。高 polygenic risk score 下保護效果加強。</p>
+          <div class="card-footer">
+            <span class="tag">Statins</span><span class="tag">預防</span><span class="tag">老年精神病學</span><span class="tag">遺傳風險</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42982348/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👁️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Objective assessment of depressive symptoms using eye-tracking features: An exploratory pilot study.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>眼動追蹤特徵與 suicidal ideation、anhedonia、sleep disturbance 及 tension 有探索性關聯，但經修正後未達顯著。支持眼動作為客觀評估工具的潛力。</p>
+          <div class="card-footer">
+            <span class="tag">眼動追蹤</span><span class="tag">客觀評估</span><span class="tag">suicidal ideation</span><span class="tag">anhedonia</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42971366/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Modeling inter-subject heterogeneity improves multisite rs-fMRI identification of major depressive disorder: An interpretable graph neural network approach.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>提出 BRM-GNN 模型整合主體間異質性，在多站點 rs-fMRI 中識別 MDD 效能優於現有方法，並定位到前額葉、扣帶、亞顱溶地帶等關鍵腦區。</p>
+          <div class="card-footer">
+            <span class="tag">神經影像</span><span class="tag">圖神經網路</span><span class="tag">生物標記</span><span class="tag">多站點</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42744142/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📈</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>An explainable machine learning framework integrating heart rate variability and insomnia for severe BDI-II-defined depressive symptom burden in psychiatric outpatients.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>同上 rank 6，此處列為 all_papers 以作完整性考量（若重複請視為同一文章之備份記錄）。</p>
+          <div class="card-footer">
+            <span class="tag">機器學習</span><span class="tag">HRV</span><span class="tag">失眠</span><span class="tag">嚴重抑鬱</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42933576/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌸</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Dynamic interactions between depressive and somatic symptoms following a positive psychology intervention: Evidence from a cross-lagged panel network analysis.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>正向心理介入影響 depressive 與 somatic symptoms 的 dynamic network 演變。對照組與介入群在 network connection pattern 上有顯著差異。</p>
+          <div class="card-footer">
+            <span class="tag">正向心理</span><span class="tag">perinatal depression</span><span class="tag">症狀網路</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42772526/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Causal interplay between major depressive disorder and cognitive impairment: A bidirectional Mendelian randomization study with brain imaging mediation.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>發現 MDD 與 executive function (Trail Making Test B) 之間存在 雙向因果關係，並部分透過特定腦影像中介。</p>
+          <div class="card-footer">
+            <span class="tag">認知功能</span><span class="tag">Mendelian randomisation</span><span class="tag">腦影像</span><span class="tag">雙向因果</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42767513/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📅</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Remission status in persistent depressive disorder following acute treatment with psychotherapy plus medication or medication alone: A 2-year naturalistic follow-up.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>CBASP 於 2 年 follow-up 中未顯示優於 ADM 單獨治療或 Brief supportive therapy，顯示 PDD 長期治療困難，強調 acute remission 的重要性。</p>
+          <div class="card-footer">
+            <span class="tag">PDD</span><span class="tag">CBASP</span><span class="tag">心理治療</span><span class="tag">長程 follow-up</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42732834/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📝</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Beyond sham type: Comparator compatibility in meta-analyses of rTMS for major depression.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>同上 rank 7，此處為重複記錄。</p>
+          <div class="card-footer">
+            <span class="tag">rTMS</span><span class="tag">sham stimulation</span><span class="tag">方法論</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42971364/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">難治型憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">12</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經調控</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:75%"></div></div>
+              <span class="topic-count">9</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">ECT</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:41%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">代謝</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:41%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">腦影像</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:41%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">精準精神醫學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">anhedonia</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">炎症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">老年精神病學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">機器學習</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">難治型憂鬱症</span><span class="keyword">神經調控</span><span class="keyword">ECT</span><span class="keyword">代謝</span><span class="keyword">腦影像</span><span class="keyword">精準精神醫學</span><span class="keyword">機器學習</span><span class="keyword">anhedonia</span><span class="keyword">炎症</span><span class="keyword">老年精神病學</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <div class="clinic-info">
+          <div class="clinic-name">李政洋身心診所首頁</div>
+          <div class="clinic-desc">專業身心科診療服務</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <div class="clinic-info">
+          <div class="clinic-name">訂閱電子報</div>
+          <div class="clinic-desc">定期接收最新身心健康資訊</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed · 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/TRD-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
