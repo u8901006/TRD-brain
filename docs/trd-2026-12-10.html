@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TRD Brain · 難治型憂鬱症文獻日報 · 2026年12月10日</title>
+<meta name="description" content="2026年12月10日 難治型憂鬱症 (TRD) 文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #0f0f1a; --surface: #1a1a2e; --surface-2: #16213e; --line: #2a2a4a; --text: #e8e8f0; --muted: #8888aa; --accent: #6c63ff; --accent-soft: rgba(108,99,255,0.15); --accent-glow: rgba(108,99,255,0.3); --success: #4ecdc4; --warning: #ffe66d; --danger: #ff6b6b; --card-bg: rgba(26,26,46,0.92); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); background-image: radial-gradient(ellipse at 20% 50%, rgba(108,99,255,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(78,205,196,0.06) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(255,107,107,0.04) 0%, transparent 50%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), var(--success)); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; box-shadow: 0 4px 24px var(--accent-glow); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); }
+  .badge-count { background: rgba(78,205,196,0.1); border: 1px solid rgba(78,205,196,0.3); color: var(--success); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05); animation: fadeUp 0.5s ease 0.1s both; backdrop-filter: blur(10px); }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); transition: background 0.2s, border-color 0.2s, transform 0.2s; backdrop-filter: blur(10px); }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); border-color: var(--accent); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { box-shadow: 0 12px 40px rgba(108,99,255,0.15); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: linear-gradient(135deg, var(--accent), var(--success)); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border: 1px solid rgba(108,99,255,0.2); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--success); text-decoration: none; opacity: 0.8; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: var(--success); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(78,205,196,0.1); border-radius: 4px; }
+  .utility-mid { color: var(--warning); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(255,230,109,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(136,136,170,0.1); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(15,15,26,0.6); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid rgba(108,99,255,0.15); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: all 0.2s; }
+  .keyword:hover { background: rgba(108,99,255,0.25); border-color: var(--accent); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 120px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--success)); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--success); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.3s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(0,0,0,0.2); backdrop-filter: blur(10px); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(108,99,255,0.15); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-info { flex: 1; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .clinic-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } .clinic-links { gap: 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>TRD Brain · 難治型憂鬱症文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月10日</span>
+        <span class="badge badge-count">📊 15 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日 TRD 文獻趨勢</h2>
+    <p class="summary-text">今日文獻聚焦於 TRD 生物標誌物識別、iTBS 神經調控效果與腦部相關性變化，以及童年創傷對 MDD 之長期影響。其中 iTBS 結合 EEG microstate 變化顯示生理相關性，而跨站點 fMRI 趨勢顯示多模態神經影像在 TRD 分類上的潛力。此外，情感調節與認知功能在情感復原中的獨特角色也備受關注。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>治療難抗憂鬱症患者之靜息狀 EEG microstate 變化及 iTBS 治療後之長itudinal 變化</h3>
+          <p class="journal-source">Journal of affective disorders · Resting-state EEG microstates in treatment-resistant depression: Exploratory case-control patterns and sham-controlled longitudinal changes following iTBS.</p>
+          <p>TRD 患者與健康者在 EEG microstate B、C 時長及 C 出現率上有顯著差異，主動 iTBS 組在 HAMD-17 與 MADRS 減分上顯著優於安慰劑組，且 microstate A、D 時長呈組×時間交互效果，提示腦電圖象可能作為 iTBS 治療相關神經標記。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">100 例 TRD 患者與 100 例健康對照，接受 iTBS 治療</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">主動間歇性Theta波刺激 (iTBS) 對照安慰劑</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">主動 iTBS 對比安慰劑 iTBS</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">HAMD-17、MADRS 減分量以及 EEG microstate 時長/出現率之變化</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">iTBS</span><span class="tag">EEG microstates</span><span class="tag">神經調控</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43160566/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🖥️</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>跨站點大樣本 MDD 同質化識別之超圖神經擴散框架</h3>
+          <p class="journal-source">Journal of affective disorders · Cross-site major depressive disorder identification from resting-state fMRI via Invariant Hypergraph Neural Diffusion.</p>
+          <p>利用 3001 份 rs-fMRI 數據開發 IHND 框架，有效分離站點相關與病理相關超圖模式，在跨站點預測上優於傳統方法，顯示預測穩健性與可解譯性皆優，識別出額葉、視覺、縫合板等關鍵腦區。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">3001 位參與者（1660 例 MDD，1341 例正常控制），跨站點研究</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Invariant Hypergraph Neural Diffusion (IHND) 框架</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">比較傳統圖神經/雙曲面模型</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">跨站點 MDD 識別準確度、區域特異性超邊 motifs 與預測穩健性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">神經影像</span><span class="tag">生物標誌</span><span class="tag">精準精神醫學</span><span class="tag">跨站點</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43160565/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🩺</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>非藥物治療輕中度 MDD 之小腦 vermis 與顱骨內葉電路</h3>
+          <p class="journal-source">Journal of affective disorders · The cerebellar vermis-precuneus circuit in non-pharmacological treatment of mild-to-moderate major depressive disorder: A cross-sectional and longitudinal resting-state fMRI study.</p>
+          <p>MDD 患者小腦 vermis 顯示 hypoactivity，經非藥物治療（CBT 或 fMRI 神經反饋）後， Vermis-Precuneus 間功能連接顯著增強，而未接受治療者則持續衰減，提示該電路為非藥物治療之關鍵神經轉變基礎。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">輕中度 MDD 患者與健康對照，接受 CBT 或 fMRI 神經反饋</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">非藥物介入 (CBT / real-time fMRI Neurofeedback)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">非治癒觀察組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">小腦 vermis 連結變化、臨床症狀改善與預後</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">非藥物治療</span><span class="tag">腦網絡</span><span class="tag">預精準醫療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43160564/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">💡</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>情感調節、認知功能與雙極情感障礙餘憂症狀間之關係</h3>
+          <p class="journal-source">Journal of affective disorders · Emotion dysregulation, cognitive performance, and psychosocial functioning in euthymic bipolar disorder: The role of residual depressive symptoms.</p>
+          <p>在雙相情感障礙安寧期，情感調節困難與社交功能障礙顯著相關，約 46% 可歸因於餘憂憂鬱症狀；而認知功能（以 SCIP-S 為準）與社功相關獨立於餘症，提示臨床評估應同時考量情感調節、認知與餘症以優化功能復原。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">雙極情感障礙安寧期患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無（觀察性研究）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">嚴格安寧期定義 vs. 一般安寧期</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">情感調節、認知功能、餘憂症狀與社會功能之關聯與中介效果</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">情感調節</span><span class="tag">認知功能</span><span class="tag">雙相憂鬱</span><span class="tag">社會功能</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43160568/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">⚠️</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>MDD 非典型症狀轉變為雙相症狀之臨床與腦影像特徵</h3>
+          <p class="journal-source">Journal of affective disorders · Exploring the bipolar conversion risk in major depressive disorder with atypical features: A clinical and neuroimaging study from iDoT-AFD.</p>
+          <p>MDD 非典型症狀患者轉變為雙相症狀風險顯著，主要集中在第 2 年內，其腦功能連接模式更接近雙相症，提示需對非典型症狀進行長期監控，早期介入可能降低轉變風險。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">MDD 非典型症狀 (AFD) 患者，追蹤 4 年</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無（前瞤性 cohort study）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">MDD 非非典型症狀 (NAFD) 對比 AFD</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">轉變為雙相症狀之比率、臨床特徵與腦功能連接相似度</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">雙相轉換</span><span class="tag">非典型症狀</span><span class="tag">臨床決策</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43154333/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">👶</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>MDD 病程中童年創傷與短期症狀變化之關聯</h3>
+          <p class="journal-source">Journal of affective disorders · Childhood trauma dimensions in major depressive disorder: associations with symptoms, inflammation, cognition, and 12-week change.</p>
+          <p>MDD 病患相比對照組 childhood trauma 更為普遍，其中情感虐待與焦慮/憂鬱症狀相關，情感忽視則與 12 週後失眠改善相關，提示創傷歷史應納入 MDD 長期管理與預後評估。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">MDD 患者與健康對照，接受 12 週隨訪</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無（觀察性研究）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">MDD 與 HC 群比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">創傷亞型與症狀、認知、失眠及炎症標誌之關聯</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">童年創傷</span><span class="tag">預後</span><span class="tag">炎症</span><span class="tag">失眠</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42892399/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>MDD 主觀與客觀認知表現動態交互對預後影響之跨迴歸網絡分析</h3>
+          <p class="journal-source">Journal of affective disorders · The dynamic interplay between subjective and objective cognitive performance and their impact on the prognosis of major depressive disorder: A cross-lagged panel network analysis.</p>
+          <p>主觀與客觀認知形成獨立模組，客觀記憶較好並不一定意味著較少殘餘症狀。更好的 baseline 主觀執行功能預測 Week 8 能量改善，提示需整合主觀與客觀認知評估以評估臨床預後。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">621 例 MDD 患者，基線與 Week 8 評估</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">抗憂鬱藥物治療（包括 perospirone augmentation）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">非緩解者 vs. 緩解者分析</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">主觀/客觀認知與三種憂鬱症狀域（情緒、精力、興趣）之跨迴歸關聯</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">認知功能</span><span class="tag">預後</span><span class="tag">主觀 vs. 客觀</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42892401/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Resting-state EEG microstates in treatment-resistant depression: Exploratory case-control patterns and sham-controlled longitudinal changes following iTBS.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>TRD 患者微state B、C 異常，主動 iTBS 組症狀減少顯著優於安慰劑，microstate A、D 時長呈治療相關交互變化。</p>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">EEG microstates</span><span class="tag">iTBS</span><span class="tag">神經調控</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43160566/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🖥️</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Cross-site major depressive disorder identification from resting-state fMRI via Invariant Hypergraph Neural Diffusion.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>IHND 框架有效解決跨站點 fMRI 異質性，識別出額葉、視覺、縫合板等區域，預測穩健性優於傳統方法。</p>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">神經影像</span><span class="tag">生物標誌</span><span class="tag">精準精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43160565/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>The cerebellar vermis-precuneus circuit in non-pharmacological treatment of mild-to-moderate major depressive disorder: A cross-sectional and longitudinal resting-state fMRI study.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>非藥物治療後 vermis-precuneus 連接顯著增強，提示該電路為心理治療作用之腦網絡基礎。</p>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">非藥物治療</span><span class="tag">腦網絡</span><span class="tag">預精準醫療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43160564/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💡</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Emotion dysregulation, cognitive performance, and psychosocial functioning in euthymic bipolar disorder: The role of residual depressive symptoms.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>情感調節困難與餘憂症狀部分中介社功障礙，認知獨立預測社功，提示臨床應多元評估功能復原目標。</p>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">情感調節</span><span class="tag">認知功能</span><span class="tag">雙相憂鬱</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43160568/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚠️</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Exploring the bipolar conversion risk in major depressive disorder with atypical features: A clinical and neuroimaging study from iDoT-AFD.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>MDD 非典型症狀者轉雙相風險顯著，主要在前 2 年，腦連接模式接近雙相，提示需長期監控並進行早期介入。</p>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">雙相轉換</span><span class="tag">非典型症狀</span><span class="tag">臨床決策</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43154333/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👶</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Childhood trauma dimensions in major depressive disorder: associations with symptoms, inflammation, cognition, and 12-week change.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>創傷歷史在 MDD 中普遍存在，情感虐待與症狀嚴重度相關，情感忽視與失眠改善相關，提示創傷知情照護重要性。</p>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">童年創傷</span><span class="tag">炎症</span><span class="tag">失眠</span><span class="tag">預後</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42892399/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>The dynamic interplay between subjective and objective cognitive performance and their impact on the prognosis of major depressive disorder: A cross-lagged panel network analysis.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>主觀與客觀認知形成獨立模組，客觀記憶好不等於殘餘症少，主觀執行功能好預測週能量改善，支援整合雙向認知評估。</p>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">認知功能</span><span class="tag">預後</span><span class="tag">主觀 vs. 客觀</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42892401/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Mapping peripheral inflammation to brain structure and function in depression: a systematic review of MRI evidence.</h3>
+          <p class="journal-source">Molecular psychiatry</p>
+          <p>系統性文獻繚綜證實低度外周炎與白質完整性下降、灰質體積縮減及獎賞電路功能連接減弱一致相關，提供炎症相關病理生理基礎。</p>
+          <div class="card-footer">
+            <span class="tag">TRD</span><span class="tag">發炎/細胞激素</span><span class="tag">生物標誌</span><span class="tag">系統性回顧</span><span class="tag">精準精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43155136/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">難治型憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">8</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經調控</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:37%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">腦影像</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:37%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生物標誌</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:37%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">情感調節</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">認知功能</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">童年創傷</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">外周炎</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:12%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">雙相轉換</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">非藥物治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">2</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">難治型憂鬱症</span><span class="keyword">iTBS</span><span class="keyword">EEG microstates</span><span class="keyword">fMRI</span><span class="keyword">生物標誌</span><span class="keyword">精準精神醫學</span><span class="keyword">神經調控</span><span class="keyword">跨站點分析</span><span class="keyword">非藥物治療</span><span class="keyword">情感調節</span><span class="keyword">認知功能</span><span class="keyword">童年創傷</span><span class="keyword">轉換風險</span><span class="keyword">外周炎</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <div class="clinic-info">
+          <div class="clinic-name">李政洋身心診所首頁</div>
+          <div class="clinic-desc">專業身心科診療服務</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <div class="clinic-info">
+          <div class="clinic-name">訂閱電子報</div>
+          <div class="clinic-desc">定期接收最新身心健康資訊</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed · 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/TRD-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
