@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TRD Brain · 難治型憂鬱症文獻日報 · 2026年12月19日</title>
+<meta name="description" content="2026年12月19日 難治型憂鬱症 (TRD) 文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #0f0f1a; --surface: #1a1a2e; --surface-2: #16213e; --line: #2a2a4a; --text: #e8e8f0; --muted: #8888aa; --accent: #6c63ff; --accent-soft: rgba(108,99,255,0.15); --accent-glow: rgba(108,99,255,0.3); --success: #4ecdc4; --warning: #ffe66d; --danger: #ff6b6b; --card-bg: rgba(26,26,46,0.92); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); background-image: radial-gradient(ellipse at 20% 50%, rgba(108,99,255,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(78,205,196,0.06) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(255,107,107,0.04) 0%, transparent 50%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), var(--success)); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; box-shadow: 0 4px 24px var(--accent-glow); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); }
+  .badge-count { background: rgba(78,205,196,0.1); border: 1px solid rgba(78,205,196,0.3); color: var(--success); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05); animation: fadeUp 0.5s ease 0.1s both; backdrop-filter: blur(10px); }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); transition: background 0.2s, border-color 0.2s, transform 0.2s; backdrop-filter: blur(10px); }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); border-color: var(--accent); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { box-shadow: 0 12px 40px rgba(108,99,255,0.15); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: linear-gradient(135deg, var(--accent), var(--success)); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border: 1px solid rgba(108,99,255,0.2); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--success); text-decoration: none; opacity: 0.8; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: var(--success); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(78,205,196,0.1); border-radius: 4px; }
+  .utility-mid { color: var(--warning); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(255,230,109,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(136,136,170,0.1); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(15,15,26,0.6); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid rgba(108,99,255,0.15); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: all 0.2s; }
+  .keyword:hover { background: rgba(108,99,255,0.25); border-color: var(--accent); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 120px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--success)); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--success); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.3s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(0,0,0,0.2); backdrop-filter: blur(10px); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(108,99,255,0.15); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-info { flex: 1; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .clinic-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } .clinic-links { gap: 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>TRD Brain · 難治型憂鬱症文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月19日</span>
+        <span class="badge badge-count">📊 10 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日 TRD 文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於 TRD 的神經生物學標誌物（如 LICI、ALPS 指數）與治療介入（rTMS、錯覺 blinding 整合性）的關聯研究。重點探討了前葉皮質抑制作為治療 refractoriness 的潛在生物標誌物，並系統性檢視了 rTMS 研究中 blinding 整合性的問題，作為未來臨床試驗設計的重要考量因素。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>前葉長間隔皮質抑制在重度憂鬱症患者中作為憂鬱嚴重程度的潛在生物標誌物</h3>
+          <p class="journal-source">Journal of psychiatric research · Prefrontal long-interval intracortical inhibition in patients with major depressive disorder as a potential biomarker for depression severity.</p>
+          <p>前葉 LICI 階層與治療 refractoriness 相關，HDRS-17 定義之嚴重程度分組顯示 LICI 有顯著差異，提示其作為 TRD 生物標誌物具臨床潛力。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">66 例 DSM-IV MDD 患者與 20 例健康對照，年齡 20-70 歲</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">左側 DLPFC TMS 經由 LICI 量測</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">HDRS-17 ≥17 與 <17 組別比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">LICI 較高組表現出較高 limbic SUV，MSM 與 LICI 呈正相關</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">難治型憂鬱症</span><span class="tag">神經調控</span><span class="tag">生物標記</span><span class="tag">TMS</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43205290/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🔍</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>精神科 rTMS 隨機臨床試驗中遮蔽完整性的系統性評析與流行病學分析</h3>
+          <p class="journal-source">Journal of affective disorders · Blinding integrity in psychiatric repetitive transcranial magnetic stimulation randomized clinical trials: A systematic review and meta-epidemiologic analysis.</p>
+          <p>超過半數 rTMS 試驗缺乏正式遮蔽檢查，主動組被猜測高過機率，但 Sham 組未出現顯著偏離機率，揭露了 rTMS 試驗中遮蔽完整性的系統性缺陷。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">精神iatric rTMS 隨機對照試驗參與者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">rTMS 治療 versus Sham</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">主動組與 Sham 組的遮蔽猜測比對</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">遮蔽完整性差異未顯著關聯效果大小，但試驗報告品質仍有待提升</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">rTMS/腦刺激</span><span class="tag">系統性回顧</span><span class="tag">臨床試驗</span><span class="tag">blinding integrity</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43166748/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🧬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>解析髓鞘生成：在神經精神病學障礙中隱藏的角色</h3>
+          <p class="journal-source">Journal of psychiatric research · Unraveling myelin biogenesis: The hidden role in neuropsychiatric disorders.</p>
+          <p>髓鞘減少在 MDD、BD 等障礙中普遍存在，本文綜述了髓鞘生物學與神經影像技術，為 TRD 的病理機制研究提供了新的組織學與影像面向。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">神經精神病學障礙（MDD, BD, SCZ 等）患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">髓鞘生物學與神經影像技術綜述</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">各障礙間髓鞘病變比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">證明髓鞘減少與炎症、基因表現改變相關，建議作為未來治療目標</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">難治型憂鬱症</span><span class="tag">髓鞘</span><span class="tag">神經影像</span><span class="tag">炎症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42945872/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🔬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>雙相症與重度憂鬱症透過整合保護體和擴散張量成像分析周圍血管空間進行鑑別診斷</h3>
+          <p class="journal-source">Journal of affective disorders · Differentiating between bipolar disorder and major depressive disorder through integrated proteome and diffusion tensor imaging analysis along the perivascular space.</p>
+          <p>整合保護體與 ALPS 指數可將 BD 與 MDD 鑑別，AUC 達 0.81，提供了利用生物標誌物進行雙相症與 TRD 鑑別的方法論參考。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">138 參與者（75 例 MDD, 63 例 BD）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">血漿保護體 + DTI-ALPS 指數</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">保護體模型 vs ALPS 模型 vs 保護體+ALPS 組合模型</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">組合模型 AUC 最高 0.8101，優於單一模型，具鑑別診斷價值</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">雙相憂鬱</span><span class="tag">生物標記</span><span class="tag">神經影像</span><span class="tag">鑑別診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43103543/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">💤</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>失眠作為焦慮症發生的預測因子：前瞻性 cohort 研究系統性綜述與 meta-analysis</h3>
+          <p class="journal-source">Journal of affective disorders · Insomnia as a predictor of incident anxiety: A systematic review and meta-analysis of prospective cohort studies.</p>
+          <p>基線失眠顯著預測後續發生焦慮（pooled OR=2.06），提示治療失眠可能為焦慮症預防的候選目標，尤其在 TRD 合併焦慮者中具有臨床意義。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">無焦慮症基線的成人與青少年</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text"> baseline insomnia exposure</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無失眠對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">焦慮症發生風險顯著增加，預測值 OR=2.06</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">難治型憂鬱症</span><span class="tag">失眠/睡眠</span><span class="tag">焦慮合併症</span><span class="tag">前瞻性研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43148867/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔍</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>精神科 rTMS 隨機臨床試驗中遮蔽完整性的系統性評析與流行病學分析</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>超過半數 rTMS 試驗缺乏正式遮蔽檢查，主動組被猜測高過機率，但 Sham 組未出現顯著偏離機率，揭露了 rTMS 試驗中遮蔽完整性的系統性缺陷。</p>
+          <div class="card-footer">
+            <span class="tag">rTMS/腦刺激</span><span class="tag">系統性回顧</span><span class="tag">blinding integrity</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43166748/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>前葉長間隔皮質抑制在重度憂鬱症患者中作為憂鬱嚴重程度的潛在生物標誌物</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>前葉 LICI 階層與治療 refractoriness 相關，HDRS-17 定義之嚴重程度分組顯示 LICI 有顯著差異，提示其作為 TRD 生物標誌物具臨床潛力。</p>
+          <div class="card-footer">
+            <span class="tag">難治型憂鬱症</span><span class="tag">生物標記</span><span class="tag">TMS</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43205290/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>解析髓鞘生成：在神經精神病學障礙中隱藏的角色</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>髓鞘減少在 MDD、BD 等障礙中普遍存在，本文綜述了髓鞘生物學與神經影像技術，為 TRD 的病理機制研究提供了新的組織學與影像面向。</p>
+          <div class="card-footer">
+            <span class="tag">難治型憂鬱症</span><span class="tag">髓鞘</span><span class="tag">神經影像</span><span class="tag">炎症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42945872/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>雙相症與重度憂鬱症透過整合保護體和擴散張量成像分析周圍血管空間進行鑑別診斷</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>整合保護體與 ALPS 指數可將 BD 與 MDD 鑑別，AUC 達 0.81，提供了利用生物標誌物進行雙相症與 TRD 鑑別的方法論參考。</p>
+          <div class="card-footer">
+            <span class="tag">雙相憂鬱</span><span class="tag">生物標記</span><span class="tag">神經影像</span><span class="tag">鑑別診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43103543/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💤</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>失眠作為焦慮症發生的預測因子：前瞻性 cohort 研究系統性綜述與 meta-analysis</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>基線失眠顯著預測後續發生焦慮（pooled OR=2.06），提示治療失眠可能為焦慮症預防的候選目標，尤其在 TRD 合併焦慮者中具有臨床意義。</p>
+          <div class="card-footer">
+            <span class="tag">難治型憂鬱症</span><span class="tag">失眠/睡眠</span><span class="tag">焦慮合併症</span><span class="tag">前瞻性研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43148867/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">難治型憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生物標誌物</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">rTMS/腦刺激</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">髓鞘</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">雙相憂鬱</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">失眠/睡眠</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">焦慮合併症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">blinding integrity</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">鑑別診斷</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">難治型憂鬱症</span><span class="keyword">rTMS</span><span class="keyword">生物標誌物</span><span class="keyword">髓鞘</span><span class="keyword">失眠</span><span class="keyword">焦慮合併症</span><span class="keyword">blinding integrity</span><span class="keyword">神經調控</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <div class="clinic-info">
+          <div class="clinic-name">李政洋身心診所首頁</div>
+          <div class="clinic-desc">專業身心科診療服務</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <div class="clinic-info">
+          <div class="clinic-name">訂閱電子報</div>
+          <div class="clinic-desc">定期接收最新身心健康資訊</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed · 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/TRD-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
