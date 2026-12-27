@@ -33,7 +33,7 @@ SYSTEM_PROMPT = (
     "輸出格式要求：\n"
     "- 語言：繁體中文（台灣用語）\n"
     "- 專業但易懂\n"
-    "- 每篇論文需包含：中文標題、一句話總結、PICO分析、臨床實用性、分類標籤\n"
+    "- 每篇論文需包含：原始 PMID、一句話總結、PICO分析、臨床實用性、分類標籤\n"
     "- 最後提供今日精選 TOP 5（最重要/最影響臨床實踐的論文）\n"
     "- 回傳格式必須是純 JSON，不要用 markdown code block 包裹，不要有任何額外文字\n"
     "- 確保輸出是合法的 JSON 格式，所有字串必須正確轉義"
@@ -145,10 +145,94 @@ def try_parse_json(text: str) -> dict | None:
     return None
 
 
+class BibliographyError(ValueError):
+    """A model response cannot be linked safely to fetched PubMed records."""
+
+
+def normalize_pmid(value):
+    if type(value) is int:
+        value = str(value)
+    if not isinstance(value, str) or not re.fullmatch(r"[1-9][0-9]*", value):
+        raise BibliographyError("Invalid or missing PMID")
+    return value
+
+
+def index_pubmed_sources(papers):
+    sources = {}
+    for paper in papers:
+        if not isinstance(paper, dict):
+            raise BibliographyError("Invalid fetched PubMed source")
+        pmid = normalize_pmid(paper.get("pmid"))
+        title = paper.get("title")
+        journal = paper.get("journal")
+        if pmid in sources or not isinstance(title, str) or not title.strip():
+            raise BibliographyError("Invalid or duplicate fetched PubMed source")
+        if not isinstance(journal, str) or not journal.strip():
+            raise BibliographyError("Invalid fetched journal")
+        sources[pmid] = paper
+    return sources
+
+
+def bind_pubmed_sources(analysis, sources, date_str):
+    """Bind source fields; featured cards take priority, first verified card wins."""
+    if not isinstance(analysis, dict):
+        raise BibliographyError("Expected a report object")
+    result = dict(analysis)
+    result["date"] = date_str
+    seen = set()
+    topics = {}
+    for section in ("top_picks", "all_papers"):
+        entries = analysis.get(section)
+        if not isinstance(entries, list):
+            raise BibliographyError(f"Missing or invalid section: {section}")
+        bound = []
+        for entry in entries:
+            if not isinstance(entry, dict):
+                raise BibliographyError("Invalid report card")
+            pmid = normalize_pmid(entry.get("pmid"))
+            if pmid not in sources:
+                raise BibliographyError(f"Unknown PMID: {pmid}")
+            if pmid in seen:
+                print(f"[WARN] Dropped duplicate PMID {pmid}", file=sys.stderr)
+                continue
+            seen.add(pmid)
+            source = sources[pmid]
+            card = dict(entry)
+            # Do not present model-created titles as original source titles.
+            card.pop("title_zh", None)
+            card.update(
+                pmid=pmid,
+                title_en=source["title"],
+                journal=source["journal"],
+                url=f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+            )
+            if not isinstance(source.get("abstract"), str) or not source["abstract"].strip():
+                card["summary"] = "PubMed 未提供摘要，請查閱原文。"
+                for field in ("pico", "tags", "clinical_utility", "utility_reason"):
+                    card.pop(field, None)
+            tags = card.get("tags", [])
+            if not isinstance(tags, list) or any(not isinstance(tag, str) for tag in tags):
+                raise BibliographyError("Invalid card tags")
+            card["tags"] = list(dict.fromkeys(tag.strip() for tag in tags if tag.strip()))
+            for tag in card["tags"]:
+                topics[tag] = topics.get(tag, 0) + 1
+            if section == "top_picks":
+                card["rank"] = len(bound) + 1
+            bound.append(card)
+        result[section] = bound
+    if sources and not seen:
+        raise BibliographyError("Nonempty source batch returned no verified cards")
+    # Count each retained card once per displayed tag, ignoring model totals.
+    result["topic_distribution"] = dict(sorted(topics.items(), key=lambda entry: -entry[1]))
+    result["keywords"] = list(result["topic_distribution"])[:10]
+    return result
+
+
 def analyze_papers(api_key: str, papers_data: dict) -> dict | None:
     tz_taipei = timezone(timedelta(hours=8))
     date_str = papers_data.get("date", datetime.now(tz_taipei).strftime("%Y-%m-%d"))
-    paper_count = papers_data.get("count", 0)
+    sources = index_pubmed_sources(papers_data["papers"])
+    paper_count = len(sources)
     papers_text = json.dumps(
         papers_data.get("papers", []), ensure_ascii=False, indent=2
     )
@@ -163,10 +247,7 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict | None:
   "top_picks": [
     {{
       "rank": 1,
-      "title_zh": "中文標題",
-      "title_en": "English Title",
-      "authors": "主要作者",
-      "journal": "期刊名",
+      "pmid": "原始文獻 PMID",
       "summary": "一句話總結（繁體中文，點出核心發現與臨床意義）",
       "pico": {{
         "population": "研究對象",
@@ -177,19 +258,15 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict | None:
       "clinical_utility": "高/中/低",
       "utility_reason": "為什麼實用的一句話說明",
       "tags": ["標籤1", "標籤2"],
-      "url": "原文連結",
       "emoji": "相關emoji"
     }}
   ],
   "all_papers": [
     {{
-      "title_zh": "中文標題",
-      "title_en": "English Title",
-      "journal": "期刊名",
+      "pmid": "原始文獻 PMID",
       "summary": "一句話總結",
       "clinical_utility": "高/中/低",
       "tags": ["標籤1"],
-      "url": "連結",
       "emoji": "emoji"
     }}
   ],
@@ -200,7 +277,7 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict | None:
   }}
 }}
 
-原始文獻資料：
+必須依同一 PMID 的摘要轉述，保留藥物英文通用名；不得把研究測量工具誤當治療，或推論原文未支持的適應症、因果、療效。摘要缺漏不得猜測。每個 PMID 只能出現一次，不可輸出未提供的 PMID，禁止重複填充版面。\n\n原始文獻資料：
 {papers_text}
 
 請篩選出最重要的 TOP 5-8 篇論文放入 top_picks（按重要性排序），其餘放入 all_papers。
@@ -265,6 +342,7 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict | None:
                         time.sleep(5)
                     continue
 
+                result = bind_pubmed_sources(result, sources, date_str)
                 print(
                     f"[INFO] Analysis complete with {model}: "
                     f"{len(result.get('top_picks', []))} top picks, "
@@ -274,6 +352,9 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict | None:
                 result["_model_used"] = model
                 return result
 
+            except BibliographyError as e:
+                print(f"[WARN] Invalid sources in {model} response: {e}", file=sys.stderr)
+                break
             except httpx.HTTPStatusError as e:
                 print(
                     f"[ERROR] HTTP {e.response.status_code} on {model}: {e.response.text[:300]}",
@@ -315,7 +396,7 @@ def generate_html(analysis: dict) -> str:
     top_picks = analysis.get("top_picks", [])
     all_papers = analysis.get("all_papers", [])
     keywords = analysis.get("keywords", [])
-    topic_dist = analysis.get("topic_distribution", {})
+    topic_dist = {topic: count for topic, count in analysis.get("topic_distribution", {}).items() if count > 0}
     model_used = analysis.get("_model_used", MODEL_PRIMARY)
 
     top_picks_html = ""
@@ -543,19 +624,20 @@ def main():
     )
     args = parser.parse_args()
 
-    if not args.api_key:
-        print(
-            "[ERROR] No API key provided. Set NVIDIA_API_KEY env var or use --api-key",
-            file=sys.stderr,
-        )
-        sys.exit(1)
-
     papers_data = load_papers(args.input)
-    if not papers_data or not papers_data.get("papers"):
+    if (
+        not isinstance(papers_data, dict)
+        or not isinstance(papers_data.get("papers"), list)
+        or type(papers_data.get("count")) is not int
+        or papers_data["count"] != len(papers_data["papers"])
+    ):
+        print("[ERROR] Invalid PubMed input", file=sys.stderr)
+        sys.exit(1)
+    if not papers_data["papers"]:
         print("[WARN] No papers found, generating empty report", file=sys.stderr)
         tz_taipei = timezone(timedelta(hours=8))
         analysis = {
-            "date": datetime.now(tz_taipei).strftime("%Y-%m-%d"),
+            "date": (papers_data or {}).get("date", datetime.now(tz_taipei).strftime("%Y-%m-%d")),
             "market_summary": "今日 PubMed 暫無新的難治型憂鬱症 (TRD) 相關文獻更新。請明天再查看。",
             "top_picks": [],
             "all_papers": [],
@@ -563,6 +645,9 @@ def main():
             "topic_distribution": {},
         }
     else:
+        if not args.api_key:
+            print("[ERROR] No API key provided", file=sys.stderr)
+            sys.exit(1)
         analysis = analyze_papers(args.api_key, papers_data)
         if not analysis:
             print("[ERROR] Analysis failed, cannot generate report", file=sys.stderr)
