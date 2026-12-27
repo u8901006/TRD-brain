@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TRD Brain · 難治型憂鬱症文獻日報 · 2026年12月28日</title>
+<meta name="description" content="2026年12月28日 難治型憂鬱症 (TRD) 文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #0f0f1a; --surface: #1a1a2e; --surface-2: #16213e; --line: #2a2a4a; --text: #e8e8f0; --muted: #8888aa; --accent: #6c63ff; --accent-soft: rgba(108,99,255,0.15); --accent-glow: rgba(108,99,255,0.3); --success: #4ecdc4; --warning: #ffe66d; --danger: #ff6b6b; --card-bg: rgba(26,26,46,0.92); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); background-image: radial-gradient(ellipse at 20% 50%, rgba(108,99,255,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(78,205,196,0.06) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(255,107,107,0.04) 0%, transparent 50%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), var(--success)); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; box-shadow: 0 4px 24px var(--accent-glow); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); }
+  .badge-count { background: rgba(78,205,196,0.1); border: 1px solid rgba(78,205,196,0.3); color: var(--success); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05); animation: fadeUp 0.5s ease 0.1s both; backdrop-filter: blur(10px); }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); transition: background 0.2s, border-color 0.2s, transform 0.2s; backdrop-filter: blur(10px); }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); border-color: var(--accent); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { box-shadow: 0 12px 40px rgba(108,99,255,0.15); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: linear-gradient(135deg, var(--accent), var(--success)); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border: 1px solid rgba(108,99,255,0.2); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--success); text-decoration: none; opacity: 0.8; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: var(--success); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(78,205,196,0.1); border-radius: 4px; }
+  .utility-mid { color: var(--warning); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(255,230,109,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(136,136,170,0.1); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(15,15,26,0.6); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid rgba(108,99,255,0.15); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: all 0.2s; }
+  .keyword:hover { background: rgba(108,99,255,0.25); border-color: var(--accent); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 120px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--success)); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--success); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.3s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(0,0,0,0.2); backdrop-filter: blur(10px); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(108,99,255,0.15); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-info { flex: 1; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .clinic-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } .clinic-links { gap: 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>TRD Brain · 難治型憂鬱症文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月28日</span>
+        <span class="badge badge-count">📊 16 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日 TRD 文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於 TRD 的神經生物學基礎、快速抗憂鬱介入與老年患者非侵入性腦刺激治療。重點在於 LICI 作為潛在生物標記、外周抗生素輔助氯胺酮、大腦結構影像特徵差異以及晚年憂鬱症 NIBS 的比較效益，反映了從症狀管理向精準醫療與功能復歸的轉變。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Prefrontal long-interval intracortical inhibition in patients with major depressive disorder as a potential biomarker for depression severity.</h3>
+          <p class="journal-source">Journal of psychiatric research · Prefrontal long-interval intracortical inhibition in patients with major depressive disorder as a potential biomarker for depression severity.</p>
+          <p>前額葉長週期皮質抑制可能作為治療難治性及憂鬱嚴重程度的潛在生物標誌物，其與前額葉代謝變化及治療 refractoriness 的相關性提供了新的生物標記方向。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">66 例憂鬱症門診患者與 20 例健康對照</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">左側前額葉經顱磁刺激誘發電位測量 LICI</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">HDRS-17 分級與 MADRS 分級比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">LICI 階高患者 HDRS-17≥17 組較低組顯著差異；MSM 與 LICI 正相關</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經標誌</span><span class="tag">治療難治性</span><span class="tag">生物標誌</span><span class="tag">TMS</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43205290/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">⚡</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Efficacy and safety of racemic ketamine for treatment-resistant depression: A systematic review and meta-analysis.</h3>
+          <p class="journal-source">Journal of psychiatric research · Efficacy and safety of racemic ketamine for treatment-resistant depression: A systematic review and meta-analysis.</p>
+          <p>静脉輸入種鮮氯胺酮在 TRD 患者中顯著提升緩解率與響應率，但對連續性評分效果不確定，且頻繁出現脫感與頭痛等副作用，需謹慎臨床使用。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">成人 TRD 患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">靜脉種鯮氯胺酮</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安慰劑或標準治療</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">響應率 RR 2.63，緩解率 RR 3.55；脫感與頭痛風險增加</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">Ketamine/Esketamine</span><span class="tag">快速抗憂鬱</span><span class="tag">系統性回顧</span><span class="tag">meta-analysis</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43192446/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">💭</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>The hidden burden of difficult-to-treat depression: Cognitive dysfunction, disability, and recovery. A narrative review.</h3>
+          <p class="journal-source">Journal of psychiatric research · The hidden burden of difficult-to-treat depression: Cognitive dysfunction, disability, and recovery. A narrative review.</p>
+          <p>TRD 患者中認知功能受損（特別是言語記憶與執行功能）與功能殘疾緊密相關，作為預後指標與治療目標的重要性日益凸顯，但目前缺乏特定認知症候群的治療指引。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">TRD/DTD 患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">認知評估與功能復歸策略</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無對照，為敘述性回顧</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">言語記憶與轉換靈活性與治療抵抗與功能障礙顯著相關</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">認知功能</span><span class="tag">DTD</span><span class="tag">執行功能</span><span class="tag">言語記憶</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43186422/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">⚡</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Rethinking the timing of electroconvulsive therapy in a first lifetime major depressive episode: Clinical rationale, evidence gaps, and a research agenda.</h3>
+          <p class="journal-source">Journal of affective disorders · Rethinking the timing of electroconvulsive therapy in a first lifetime major depressive episode: Clinical rationale, evidence gaps, and a research agenda.</p>
+          <p>首次發作重性憂鬱症中 ECT 的時機選擇證據不足，但在自殺、精神病、猝倒或嚴重醫學惡化等情境下，ECT 仍可作為早期介入而非最後手段。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">首次發作重性憂鬱症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">電痙攣治療</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">藥物治療或其他初始介入</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">無明確優越性證據，但特殊臨床情境下具接受指標價值</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">ECT</span><span class="tag">首次發作</span><span class="tag">自殺風險</span><span class="tag">精神病</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43025662/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">📉</span>
+            <span class="utility-low">低實用性</span>
+          </div>
+          <h3>Objective and subjective cognitive dysfunction in outpatients with schizophrenia in a Latin-American middle-income country: Actionable associations with illness severity, poor insight, medical comorbidities and benzodiazepine use.</h3>
+          <p class="journal-source">Journal of psychiatric research · Objective and subjective cognitive dysfunction in outpatients with schizophrenia in a Latin-American middle-income country: Actionable associations with illness severity, poor insight, medical comorbidities and benzodiazepine use.</p>
+          <p>精神分裂症患者認知功能障礙高 prevalence，與藥物使用、見解不良、身體合併症緊密相關，提供了可操作的臨床調適目標。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">憂鬱症 TRD 誘發的認知功能障礙（次級篩選）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">認知功能評估（DSST, C-SARS）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同臨床變項比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">接受藥物治療調整、見解改善與身體合併症管理可改善認知表現</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">認知功能</span><span class="tag">併發症</span><span class="tag">藥物使用</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43192448/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Acute doxycycline, alone or associated with cannabidiol or S-ketamine, exerts rapid and long-lasting antidepressant-like effects and counteracts S-ketamine psychomotor side effects.</h3>
+          <p class="journal-source">Journal of psychiatric research · Acute doxycycline, alone or associated with cannabidiol or S-ketamine, exerts rapid and long-lasting antidepressant-like effects and counteracts S-ketamine psychomotor side effects.</p>
+          <p>多西環素輔助氯胺酮或 CBD 顯示出快速且持久的抗憂鬱效果，並能減少種鯮氯胺酮引致的運動興奮副作用，提出了輔助治療新思路。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">慢性不可預測壓力小鼠模型（作為憂鬱模型）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">多西環素 ± CBD/種鯮氯胺酮</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">單一藥物或安慰劑</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">輔助治療可顯著改善行為得分，但分子標誌物變化不一致</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">藥物增效</span><span class="tag">Ketamine</span><span class="tag">抗發炎</span><span class="tag">BDNF</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43198421/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">🖼️</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Brain structural features of treatment resistant depression in a large Italian sample: A multimodal imaging study.</h3>
+          <p class="journal-source">Journal of affective disorders · Brain structural features of treatment resistant depression in a large Italian sample: A multimodal imaging study.</p>
+          <p>TRD 患者相比 TSD 顯示顳葉、極葉和腹側前頸葉灰質體積顯著減少，且白質微構造受損廣泛存在，證明 TRD 具有獨特的神經生物學畫像。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">193 例 TRD 與 101 例 TSD 及 72 例 HC</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">多模態 MRI (灰質/白質分析)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">TSD 與 HC 相比</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">TRD 表現出比 TSD 更廣泛的腦部減少與微構造改變，作為生物標誌潛力。</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經影像</span><span class="tag">灰質</span><span class="tag">白質</span><span class="tag">精準精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43000068/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">👵</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Efficacy of Non-Invasive Brain Stimulation on the Treatment of Late Life Depression: A Systematic Review and Network Meta-Analysis.</h3>
+          <p class="journal-source">Acta psychiatrica Scandinavica · Efficacy of Non-Invasive Brain Stimulation on the Treatment of Late Life Depression: A Systematic Review and network meta-analysis.</p>
+          <p>晚年憂鬱症中雙側 ECT 與高頻左側顳極性磁刺激（rTMS-10Hz-F3）在緩解症狀方面效果最佳，提供了 NIBS 治療老年憂鬱症的徵證等級比較。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">≥60 歲晚年憂鬱症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">非侵入性腦刺激（NIBS）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安慰劑或其他 NIBS 手段</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">BL-ECT SMD 1.13，rTMS-10Hz-F3 SMD 0.42，證實為 LLD 二線/輔助治療首選。</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">rTMS</span><span class="tag">ECT</span><span class="tag">晚年憂鬱症</span><span class="tag">NIBS</span><span class="tag">系統性回顧</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42924478/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Prefrontal long-interval intracortical inhibition in patients with major depressive disorder as a potential biomarker for depression severity.</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>前額葉 LICI 與治療 refractoriness 相關，HDRS-17 分級顯示差異，可能為生物標誌。</p>
+          <div class="card-footer">
+            <span class="tag">神經標誌</span><span class="tag">TMS</span><span class="tag">治療難治性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43205290/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Acute doxycycline, alone or associated with cannabidiol or S-ketamine, exerts rapid and long-lasting antidepressant-like effects and counteracts S-ketamine psychomotor side effects.</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>多西環素輔助快速抗憂鬱，可減少氯胺酮副作用，動物研究需謹慎解讀。</p>
+          <div class="card-footer">
+            <span class="tag">藥物增效</span><span class="tag">Ketamine</span><span class="tag">抗發炎</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43198421/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚡</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Efficacy and safety of racemic ketamine for treatment-resistant depression: A systematic review and meta-analysis.</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>種鯮氯胺酮提升 TRD 響應與緩解率，但連續性評分不確定，副作用須權衡。</p>
+          <div class="card-footer">
+            <span class="tag">Ketamine/Esketamine</span><span class="tag">快速抗憂鬱</span><span class="tag">系統性回顧</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43192446/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💭</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>The hidden burden of difficult-to-treat depression: Cognitive dysfunction, disability, and recovery. A narrative review.</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>TRD 中認知障礙為核心非症狀負擔，影響復歸，需納入治療評估。</p>
+          <div class="card-footer">
+            <span class="tag">認知功能</span><span class="tag">DTD</span><span class="tag">執行功能</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43186422/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🖼️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Brain structural features of treatment resistant depression in a large Italian sample: A multimodal imaging study.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>TRD 相比 TSD 顯現廣泛的灰質減少與白質微構造異常，確立了 distinct neurobiological profile。</p>
+          <div class="card-footer">
+            <span class="tag">神經影像</span><span class="tag">灰質</span><span class="tag">白質</span><span class="tag">精準精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43000068/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚡</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Rethinking the timing of electroconvulsive therapy in a first lifetime major depressive episode: Clinical rationale, evidence gaps, and a research agenda.</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>首發 MDE 中 ECT 時機選擇證據不足，但在特殊情境下仍具早期介入價值。</p>
+          <div class="card-footer">
+            <span class="tag">ECT</span><span class="tag">首次發作</span><span class="tag">自殺風險</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43025662/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📉</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Objective and subjective cognitive dysfunction in outpatients with schizophrenia in a Latin-American middle-income country: Actionable associations with illness severity, poor insight, medical comorbidities and benzodiazepine use.</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>精神分裂症認知障礙高發，與見解不良、藥物使用及身體合併症相關。</p>
+          <div class="card-footer">
+            <span class="tag">認知功能</span><span class="tag">併發症</span><span class="tag">藥物使用</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43192448/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👵</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Efficacy of Non-Invasive Brain Stimulation on the Treatment of Late Life Depression: A Systematic Review and network meta-analysis.</h3>
+          <p class="journal-source">Acta psychiatrica Scandinavica</p>
+          <p>晚年憂鬱症中 BL-ECT 與 rTMS-10Hz-F3 效果最佳，提供 NIBS 治療徵証等級比較。</p>
+          <div class="card-footer">
+            <span class="tag">rTMS</span><span class="tag">ECT</span><span class="tag">晚年憂鬱症</span><span class="tag">NIBS</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42924478/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">治療難治性憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">8</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">氯胺酮</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">腦刺激</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:37%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">電痙攣治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">認知功能</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經影像</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">晚年憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生物標誌</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:12%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">非侵入性腦刺激</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:12%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">治療難治性憂鬱症</span><span class="keyword">氯胺酮</span><span class="keyword">腦刺激</span><span class="keyword">電痙攣治療</span><span class="keyword">認知功能</span><span class="keyword">神經影像</span><span class="keyword">生物標誌</span><span class="keyword">晚年憂鬱症</span><span class="keyword">非侵入性腦刺激</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <div class="clinic-info">
+          <div class="clinic-name">李政洋身心診所首頁</div>
+          <div class="clinic-desc">專業身心科診療服務</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <div class="clinic-info">
+          <div class="clinic-name">訂閱電子報</div>
+          <div class="clinic-desc">定期接收最新身心健康資訊</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed · 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/TRD-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
