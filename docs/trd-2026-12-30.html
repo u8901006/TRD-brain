@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TRD Brain · 難治型憂鬱症文獻日報 · 2026年12月30日</title>
+<meta name="description" content="2026年12月30日 難治型憂鬱症 (TRD) 文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #0f0f1a; --surface: #1a1a2e; --surface-2: #16213e; --line: #2a2a4a; --text: #e8e8f0; --muted: #8888aa; --accent: #6c63ff; --accent-soft: rgba(108,99,255,0.15); --accent-glow: rgba(108,99,255,0.3); --success: #4ecdc4; --warning: #ffe66d; --danger: #ff6b6b; --card-bg: rgba(26,26,46,0.92); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); background-image: radial-gradient(ellipse at 20% 50%, rgba(108,99,255,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(78,205,196,0.06) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(255,107,107,0.04) 0%, transparent 50%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), var(--success)); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; box-shadow: 0 4px 24px var(--accent-glow); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); }
+  .badge-count { background: rgba(78,205,196,0.1); border: 1px solid rgba(78,205,196,0.3); color: var(--success); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05); animation: fadeUp 0.5s ease 0.1s both; backdrop-filter: blur(10px); }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); transition: background 0.2s, border-color 0.2s, transform 0.2s; backdrop-filter: blur(10px); }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); border-color: var(--accent); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { box-shadow: 0 12px 40px rgba(108,99,255,0.15); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: linear-gradient(135deg, var(--accent), var(--success)); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border: 1px solid rgba(108,99,255,0.2); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--success); text-decoration: none; opacity: 0.8; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: var(--success); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(78,205,196,0.1); border-radius: 4px; }
+  .utility-mid { color: var(--warning); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(255,230,109,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(136,136,170,0.1); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(15,15,26,0.6); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid rgba(108,99,255,0.15); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: all 0.2s; }
+  .keyword:hover { background: rgba(108,99,255,0.25); border-color: var(--accent); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 120px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--success)); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--success); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.3s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(0,0,0,0.2); backdrop-filter: blur(10px); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(108,99,255,0.15); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-info { flex: 1; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .clinic-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } .clinic-links { gap: 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>TRD Brain · 難治型憂鬱症文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月30日</span>
+        <span class="badge badge-count">📊 17 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日 TRD 文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於新興生物調控介入(如 psilocybin、MST、VNS)之長期效益與機制，同時揭示了TRD在藥物指導與真實世界臨床實踐中的落差。關鍵發現包括:1) psilocybin在症狀層面廣泛改善情緒、功能與質量生活；2) VNS顯示延遲但持久益處；3) MST在認知容忍性上優於ECT；4) TRD患者藥物治療模式仍多不符合指引；5) 炎症與神經營養因子(如VEGF, BDNF)在症狀與風險中扮演關鍵角色。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🍄</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Psilocybin在治療憂鬱症中的症狀級別回應：PSIPET試驗探勵性結果</h3>
+          <p class="journal-source">Acta psychiatrica Scandinavica · Symptom-Level Antidepressant Response of Psilocybin in the Treatment of Depression: Exploratory Outcomes From a Randomized Controlled Trial.</p>
+          <p>單次 psilocybin 給藥於 6 週顯示廣泛改善情緒、功能與生活品質，對焦慮症響應較弱，間接比較顯示其效果優於傳統 SSRI。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">主要錯誤: n=35, major depressive disorder</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">單次 25mg psilocybin + 心理支援</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安慰劑 (100mg niacin)</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">MADRS, MADRS-S, SDS, GAD-7, EQ-5D-5L 於 6 週顯著改善 (Cohen's d 範圍 -1.25 至 -0.40)</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">Psychedelics</span><span class="tag">難治型憂鬱症</span><span class="tag">神經調控</span><span class="tag">臨床試驗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43251681/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">⚡</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Vagus 神經刺激治療 TRD 之長期效益與穩定性</h3>
+          <p class="journal-source">Journal of affective disorders · Vagus nerve stimulation for treatment-resistant depression: Durability of clinical benefit.</p>
+          <p>VNS 顯示延遲改善與長期穩定效益，2 年延長研究中月 12 受益者中有 81.3% 在月 24 仍保有意義益處，為選定 TRD 患者提供多維度長期支持。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">慢性或複發 TRD 患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">植入式 Vagus 神經刺激</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">常規照護 + sham</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">12 個月 MADRS 響應率未達顯著差異，但次級症狀、功能與 QOL 好轉；2 年後維持率高</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">VNS</span><span class="tag">難治型憂鬱症</span><span class="tag">神經調控</span><span class="tag">長期結果</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43250915/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>MST 在 TRD 中之有效性與認知容忍性系統評估</h3>
+          <p class="journal-source">Journal of affective disorders · Toward optimised magnetic seizure therapy for depression: A systematic review and meta-analysis of stimulation parameters and clinical outcomes.</p>
+          <p>MST 顯示 52.4% 響應率、30.6% 緩解率，認知容忍性優於 ECT，現代協議傾向高頻(100Hz)與雷射引導，但在刺激參數與腦部位置間仍存在共線性問題。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">TRD 患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Magnetic seizure therapy (MST)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Electroconvulsive therapy (ECT)</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text"> pooled response 52.4%，remission 30.6%；認知副作用較 ECT 為佳，安全性可接受</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">rTMS/腦刺激</span><span class="tag">ECT 電痙攣治療</span><span class="tag">難治型憂鬱症</span><span class="tag">系統性回顧/統合分析</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43078282/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>TRD 藥物治療實踐中的指導差距：台灣與國際臨床實況回顧</h3>
+          <p class="journal-source">Journal of psychiatric research · Pharmacological treatment in major depressive disorder and treatment-resistant depression in clinical practice: A retrospective cohort study.</p>
+          <p>現實世界數據顯示 TRD 治療模式高度異質，僅 13.8% 符合指引，大部分患者步驟三至五仍未達藥物增效標準，彰顯指引實施面臨挑戰。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Netherlands 成人 MDD/TRD 藥房登錄資料</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">抗憂鬱藥物治療 (SSRIs, 異型抗精神病藒等)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">臨床指引推薦方案</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">20.7% 達三步以上治療 (pharmacy-defined TRD)；僅 13.8% 治療模式符合一至三步指引</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">藥物增效</span><span class="tag">難治型憂鬱症</span><span class="tag">精準精神醫學</span><span class="tag">系統性回顧/統合分析</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43063588/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>TRD 炎症生物標記 VEGF 與 BDNF 之關聯系統回顧</h3>
+          <p class="journal-source">Journal of psychiatric research · Reduced peripheral BDNF levels are associated with suicide attempts across various psychiatric disorders: A systematic review and meta-analysis.</p>
+          <p>TRD/自殺企圖患者外周 BDNF 顯著降低 (SMD -0.26)，作為跨診斷生物標記潛力大，但需注意與焦慮共變異量影響解讀。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">有自殺嘗試史之精神病患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">外周 BDNF 測定</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無自殺嘗試之精神病對照</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">SMD -0.26 (95% CI -0.43 至 -0.09)，代表較低 BDNF 與自殺企圖相關，多研究調整後仍顯著</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">生物標記</span><span class="tag">BDNF/神經可塑性</span><span class="tag">難治型憂鬱症</span><span class="tag">自殺風險</span><span class="tag">系統性回顧/統合分析</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42933183/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">📈</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>psilocybin 症狀改善模式分析：MADRS 逐項變化探討</h3>
+          <p class="journal-source">Acta psychiatrica Scandinavica · Symptom-Level Antidepressant Response of Psilocybin in the Treatment of Depression: Exploratory Outcomes From a Randomized Controlled Trial.</p>
+          <p>Psilocybin 在 MADRS 逐項皆顯示數值大於控制組，顯示廣泛改善情緒、功能與質生，但焦慮症響應相對較弱。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">n=35, major depressive disorder</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">單次 psilocybin 25mg</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">niacin control</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">所有 MADRS 項目 Cohen's d 範圍 -1.25 至 -0.40，顯著優於控制</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">Psychedelics</span><span class="tag">難治型憂鬱症</span><span class="tag">症狀分析</span><span class="tag">臨床試驗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43251681/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">📋</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>TRD 真實世界藥物使用模式與指導落差分析</h3>
+          <p class="journal-source">Journal of psychiatric research · Pharmacological treatment in major depressive disorder and treatment-resistant depression in clinical practice: A retrospective cohort study.</p>
+          <p>TRD 患者藥物增效步驟落後，20.7% 達三步以上定義，僅 13.8% 符合一至三步指引，顯示實踐層面仍有大幅改善空間。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">6832 位成人 MDD/TRD 藕合藥房與醫療登錄</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">抗憂鬱藥依序變更或增效</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">臨床指引</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">治療模式 heterogeneity 大，指導落差明顯，建議提升醫療團隊對 TRD 階梯治療的監控</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">藥物增效</span><span class="tag">難治型憂鬱症</span><span class="tag">精準精神醫學</span><span class="tag">系統性回顧/統合分析</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43063588/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">😴</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>夜間惡夢與憂鬱症臨床關聯探討 (Corrigendum)</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>修正先前關於惡夢與憂鬱症關聯研究之錯誤，NSI 剪分 ≥10 可證明惡夢症，近半 MDE 患者合併惡夢症，臨床嚴重度高於無惡夢組。</p>
+          <div class="card-footer">
+            <span class="tag">自殺風險</span><span class="tag">焦慮合併症</span><span class="tag">夜間惡夢</span><span class="tag">臨床關聯</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42956436/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📉</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>憂鬱症與自殺行為之生物標記綜述：外周 BDNF 水準分析</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>重複收錄，見 top_picks 第 5 位</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span><span class="tag">BDNF/神經可塑性</span><span class="tag">難治型憂鬱症</span><span class="tag">自殺風險</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42933183/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧩</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>晚年青少年憂鬱、焦慮與自我調節之網絡分析</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>青少年憂鬱焦慮網絡中，情緒反應性為最核心橋樑節點，支持行為調節可能為預防早期症固化關鍵目標。</p>
+          <div class="card-footer">
+            <span class="tag">網路分析</span><span class="tag">情緒調節</span><span class="tag">青少年</span><span class="tag">焦慮合併症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43057531/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👨‍🚒</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>火 fighter 士 perceived stress 設定與症狀網絡整合分析</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>三種壓力設定（任務相關思考、一致壓感、不平衡壓感）識別出不同症結模式，不平衡壓感組心理病理負擔最高，睡眠滿 consistently 影響最大。</p>
+          <div class="card-footer">
+            <span class="tag"> perceived stress</span><span class="tag">網路分析</span><span class="tag">創傷後應激</span><span class="tag">失眠</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43000074/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔧</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>電磁誘導治療 rTMS 比較研究：比較類型對效果之影響</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>rTMS 元分析顯示前額刺激有效，但 sham 類型 (線圈傾斜 vs. 假線圈) 非顯著調節項，提醒審慎解讀不同 sham 間之效果差異。</p>
+          <div class="card-footer">
+            <span class="tag">rTMS/腦刺激</span><span class="tag">比較分析</span><span class="tag"> sham 類型</span><span class="tag">證據綜合</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42971364/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👪</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>嚴重精神疾病家庭史與 ECT 反應關係探討</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>ECT 患者家族 SMD 佔比略高 (17.7% vs 14.1)；與預先治療抗藥性無顯著關聯，但 2-5 年再次接受 ECT 風險顯著提升 (HR=1.39)，提示家族史可能改善預測模型。</p>
+          <div class="card-footer">
+            <span class="tag">ECT 電痙攣治療</span><span class="tag">家族史</span><span class="tag">臨床軌跡</span><span class="tag">預測模型</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42951036/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏛</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>重症盡職醫療中心男性囚犯自殺風險臨床與生物標記分析</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>監禁男性受試中，終身情緒障礙 (OR 1.99)、PTSD (OR 1.81)、BPD (OR 2.45) 與自殺嘗試顯著相關，生物標記 (5-HT/喹啉酸路徑) 無顯著關聯。</p>
+          <div class="card-footer">
+            <span class="tag">自殺風險</span><span class="tag">生物標記</span><span class="tag">監禁人口</span><span class="tag">PTSD</span><span class="tag">情緒障礙</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43103176/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>EEG-fMRI 聯合研究揭示自殺傾向患者自傳記憶檢索腦活動差異</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>自殺傾向組特定自傳記憶檢索時左半球 SFGmed, CAL, MFG 活動顯著降低，SFGmed 活動在調整憂鬱嚴重度後仍特異關聯自殺傾向，作為早期警示潛在標誌。</p>
+          <div class="card-footer">
+            <span class="tag">EEG-fMRI</span><span class="tag">自殺風險</span><span class="tag">自傳記憶</span><span class="tag">神經影像</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43033724/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>藥物治療模式在 TRD 中之實踐落差評估</h3>
+          <p class="journal-source">Journal of psychiatric research</p>
+          <p>重複收錄，見 top_picks 第 4 位</p>
+          <div class="card-footer">
+            <span class="tag">藥物增效</span><span class="tag">難治型憂鬱症</span><span class="tag">精準精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43063588/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🥽</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>沉浸式 VR 訓練對青少年情緒調節與執行功能影響</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>10 節沉浸式 VR 訓練對情緒壓抑有預備性改善 (p=.012)，但對 rumination、internalizing symptoms 或 EF 間無顯著差異，兩程式均具可行性，需大樣本驗證。</p>
+          <div class="card-footer">
+            <span class="tag">沉浸式 VR</span><span class="tag">情緒調節</span><span class="tag">青少年</span><span class="tag">試驗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43000075/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">難治型憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">12</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">Psychedelics</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">VNS</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">MST</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生物標記</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">BDNF/神經可塑性</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">藥物增效</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">ECT</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經調控</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">系統性回顧/統合分析</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">難治型憂鬱症</span><span class="keyword">Psychedelics</span><span class="keyword">VNS</span><span class="keyword">MST</span><span class="keyword">生物標記</span><span class="keyword">BDNF</span><span class="keyword">藥物增效</span><span class="keyword">ECT</span><span class="keyword">神經調控</span><span class="keyword">系統性回顧/統合分析</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <div class="clinic-info">
+          <div class="clinic-name">李政洋身心診所首頁</div>
+          <div class="clinic-desc">專業身心科診療服務</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <div class="clinic-info">
+          <div class="clinic-name">訂閱電子報</div>
+          <div class="clinic-desc">定期接收最新身心健康資訊</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed · 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/TRD-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
